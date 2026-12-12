@@ -1,0 +1,41 @@
+---
+interface Props { title: string; description?: string }
+const { title, description = 'Straventis Advisory Group helps founders and leadership teams turn ideas into market-ready products.' } = Astro.props;
+const nav = [
+  ['Products', '/products'], ['Industries', '/industries'], ['Capabilities', '/capabilities'],
+  ['Case Studies', '/case-studies'], ['About Us', '/about-us'],
+];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === 'Home' ? 'StraVentis Advisory Group | Accelerate Growth Today' : `${title} | StraVentis Advisory Group`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+  </head>
+  <body>
+    <header>
+      <a href="/" class="brand">StraVentis Advisory Group</a>
+      <nav>{nav.map(([label, href]) => <a href={href}>{label}</a>)}<a class="cta" href="/book">Book now</a></nav>
+    </header>
+    <main><slot /></main>
+    <footer>
+      <p>4030 Wake Forest Road, STE 349, Raleigh, NC 27609 USA</p>
+      <p><a href="mailto:info@straventis.com">info@straventis.com</a> · <a href="tel:+19192982963">+1 (919) 298-2963</a></p>
+      <p><a href="https://blog.straventis.com">Blog</a> · <a href="https://aurix.straventis.com">AURI-X</a> · <a href="https://contentiq.straventis.com">ContentIQ</a> · <a href="/privacy-policy">Privacy Policy</a></p>
+    </footer>
+    <style is:global>
+      body { font-family: system-ui, sans-serif; margin: 0; color: #1a1a1a; line-height: 1.6; }
+      header, main, footer { max-width: 1080px; margin: 0 auto; padding: 1.25rem; }
+      header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+      nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+      a { color: inherit; }
+      .brand { font-weight: 700; text-decoration: none; }
+      .cta { background: #111; color: #fff; padding: .35rem .8rem; border-radius: 4px; text-decoration: none; }
+      footer { border-top: 1px solid #ddd; font-size: .9rem; color: #555; }
+    </style>
+  </body>
+</html>

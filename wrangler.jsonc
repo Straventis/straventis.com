@@ -1,0 +1,13 @@
+{
+  // Static-only Worker: no server code, just the built site in ./dist.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "straventis-com",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash"
+  }
+  // Custom domains (straventis.com, www) are added at cutover, not now,
+  // so the live Squarespace site is untouched until we switch.
+}
