@@ -1,0 +1,17 @@
+---
+// Placeholder for every page on the current Squarespace site, at the same URL,
+// so links and search rankings carry over. Replace each with real content.
+import Base from '../layouts/Base.astro';
+import pages from '../data/pages.json';
+
+export function getStaticPaths() {
+  return pages.map((p) => ({ params: { slug: p.slug }, props: p }));
+}
+const { title, group } = Astro.props;
+const children = pages.filter((p) => p.group === Astro.params.slug);
+---
+<Base title={title}>
+  <h1>{title}</h1>
+  <p><em>Content is being moved over from the current site.</em></p>
+  {children.length > 0 && <ul>{children.map((c) => <li><a href={`/${c.slug}`}>{c.title}</a></li>)}</ul>}
+</Base>
