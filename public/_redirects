@@ -1,0 +1,7 @@
+# Old Squarespace URLs (Cloudflare Workers static assets; ignored by GitHub Pages)
+/home                                                     /              301
+/scheduletime                                             /book          301
+/new-page-1                                               /products      301
+/cart                                                     /              301
+/team-profile/webmaster-website-amp-digital-platform-lead /team-profile  301
+/team-profile/tag/*                                       /team-profile  301

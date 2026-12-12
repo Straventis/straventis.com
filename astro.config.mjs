@@ -11,5 +11,5 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
-  integrations: sandbox ? [] : [sitemap()],
+  integrations: sandbox ? [] : [sitemap({ filter: (page) => !/\/(home|cart|scheduletime|new-page-1|team-profile\/.+)\/?$/.test(page) })],
 });

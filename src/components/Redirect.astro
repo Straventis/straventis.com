@@ -1,0 +1,10 @@
+---
+// Old Squarespace URL kept alive: sends visitors (and search engines) on to the new page.
+// On Cloudflare the same moves are real 301s in public/_redirects.
+import { url } from '../lib/url';
+interface Props { to: string }
+const to = url(Astro.props.to);
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="robots" content="noindex" /><meta http-equiv="refresh" content={`0; url=${to}`} /><link rel="canonical" href={`https://straventis.com${Astro.props.to}`} /><title>Redirecting…</title></head>
+<body><p>This page has moved. <a href={to}>Continue</a>.</p></body></html>
