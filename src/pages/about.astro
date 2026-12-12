@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactCta from '../components/ContactCta.astro';
+const points = [
+  'Translate vision into a clear, prioritized product strategy and roadmap',
+  'De-risk product decisions through customer-backed validation, data, and rapid iteration',
+  'Build repeatable product operating models across discovery, delivery, and go-to-market',
+  'Align engineering, design, sales, and leadership around a single, outcome-driven lifecycle',
+];
+---
+<Base title="Who We Are" description="StraVentis Advisory Group partners with small and mid-sized businesses to develop clear product strategies, validate ideas, and implement repeatable product management models.">
+  <section class="section">
+    <div class="wrap" style="max-width:820px">
+      <p class="eyebrow">About</p>
+      <h1>Who We Are</h1>
+      <p class="lead">Straventis Advisory helps small and mid-sized businesses turn ideas into market-ready products by bringing enterprise-grade product management discipline with startup-speed execution.</p>
+      <p>Unlike traditional consulting firms that deliver frameworks and walk away, Straventis Advisory works shoulder-to-shoulder with founders and leadership teams to:</p>
+      <ul class="checklist">{points.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </section>
+  <ContactCta />
+</Base>

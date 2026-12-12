@@ -1,41 +1,87 @@
 ---
+import '../styles/global.css';
+import { url } from '../lib/url';
+import { nav, contact } from '../data/site';
+
 interface Props { title: string; description?: string }
-const { title, description = 'Straventis Advisory Group helps founders and leadership teams turn ideas into market-ready products.' } = Astro.props;
-const nav = [
-  ['Products', '/products'], ['Industries', '/industries'], ['Capabilities', '/capabilities'],
-  ['Case Studies', '/case-studies'], ['About Us', '/about-us'],
-];
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const {
+  title,
+  description = 'StraVentis Advisory Group specializes in turning ideas into market-ready products with strategic guidance, operational discipline, and rapid execution for businesses and leaders.',
+} = Astro.props;
+const sandbox = import.meta.env.BASE_URL !== '/';
+const fullTitle = title === 'Home' ? 'StraVentis Advisory Group | Accelerate Growth Today' : `${title} | StraVentis Advisory Group`;
+const canonical = new URL(Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/', 'https://straventis.com');
+const here = Astro.url.pathname.replace(/\/$/, '');
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title === 'Home' ? 'StraVentis Advisory Group | Accelerate Growth Today' : `${title} | StraVentis Advisory Group`}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {sandbox && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
   </head>
   <body>
-    <header>
-      <a href="/" class="brand">StraVentis Advisory Group</a>
-      <nav>{nav.map(([label, href]) => <a href={href}>{label}</a>)}<a class="cta" href="/book">Book now</a></nav>
+    <a class="skip" href="#content">Skip to content</a>
+    {sandbox && <div class="sandbox-bar">Preview site. The live site is still at straventis.com.</div>}
+    <header class="site-header">
+      <div class="wrap bar">
+        <a href={url('/')} class="brand">Stra<span>Ventis</span> <small>Advisory Group</small></a>
+        <nav aria-label="Main">
+          {nav.map((n) => <a href={url(n.href)} aria-current={here.endsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+          <a class="btn" href={url('/book')}>Book now</a>
+        </nav>
+      </div>
     </header>
-    <main><slot /></main>
-    <footer>
-      <p>4030 Wake Forest Road, STE 349, Raleigh, NC 27609 USA</p>
-      <p><a href="mailto:info@straventis.com">info@straventis.com</a> · <a href="tel:+19192982963">+1 (919) 298-2963</a></p>
-      <p><a href="https://blog.straventis.com">Blog</a> · <a href="https://aurix.straventis.com">AURI-X</a> · <a href="https://contentiq.straventis.com">ContentIQ</a> · <a href="/privacy-policy">Privacy Policy</a></p>
+    <main id="content"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap cols">
+        <div>
+          <p class="brand">Stra<span>Ventis</span> <small>Advisory Group</small></p>
+          <p>Where strategy meets execution.</p>
+        </div>
+        <div>
+          <h4>Office</h4>
+          <p>{contact.address}</p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p><a href={`mailto:${contact.email}`}>{contact.email}</a><br />
+          Call or text: <a href={`tel:${contact.phoneHref}`}>{contact.phone}</a></p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <p><a href="https://blog.straventis.com">Blog</a><br />
+          <a href={url('/why-us')}>Why Us</a><br />
+          <a href={url('/our-governance')}>Our Governance</a><br />
+          <a href={url('/privacy-policy')}>Privacy Policy</a></p>
+        </div>
+      </div>
+      <div class="wrap legal">© {new Date().getFullYear()} Straventis Advisory Group</div>
     </footer>
-    <style is:global>
-      body { font-family: system-ui, sans-serif; margin: 0; color: #1a1a1a; line-height: 1.6; }
-      header, main, footer { max-width: 1080px; margin: 0 auto; padding: 1.25rem; }
-      header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-      nav { display: flex; gap: 1rem; flex-wrap: wrap; }
-      a { color: inherit; }
-      .brand { font-weight: 700; text-decoration: none; }
-      .cta { background: #111; color: #fff; padding: .35rem .8rem; border-radius: 4px; text-decoration: none; }
-      footer { border-top: 1px solid #ddd; font-size: .9rem; color: #555; }
+    <style>
+      .sandbox-bar { background: #fff4cc; color: #5c4400; text-align: center; font-size: .85rem; padding: .35rem; }
+      .site-header { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 5; }
+      .bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: .9rem; padding-bottom: .9rem; }
+      .brand { font-weight: 800; font-size: 1.25rem; color: var(--ink); text-decoration: none; }
+      .brand span { color: var(--accent); }
+      .brand small { font-weight: 500; font-size: .8rem; color: var(--muted); }
+      nav { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
+      nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .95rem; }
+      nav a[aria-current='page'] { color: var(--accent); }
+      nav a.btn { color: #fff; padding: .5rem 1rem; }
+      .site-footer { background: var(--ink); color: #cdd3e0; padding: 3rem 0 1.5rem; margin-top: 0; }
+      .site-footer p, .site-footer h4 { color: #cdd3e0; }
+      .site-footer h4 { color: #fff; font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; }
+      .site-footer a { color: #fff; }
+      .site-footer .brand { color: #fff; }
+      .cols { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+      .legal { border-top: 1px solid #2c3a5a; margin-top: 2rem; padding-top: 1rem; font-size: .85rem; }
     </style>
   </body>
 </html>

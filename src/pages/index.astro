@@ -1,9 +1,47 @@
 ---
 import Base from '../layouts/Base.astro';
+import ContactCta from '../components/ContactCta.astro';
+import { url } from '../lib/url';
+import { images } from '../data/site';
+const whatWeDo = [
+  'Product Strategy & Roadmapping',
+  'Go-To-Market Strategy & Launch Readiness',
+  'Product Operating Models & Delivery Rhythms',
+  'Cross-Functional Alignment & Execution',
+  'Executive Coaching & Career Mentorship',
+];
+const whoWeWorkWith = [
+  'Founders and leadership teams',
+  'Small and mid-sized businesses',
+  'Product, engineering, and operations leaders',
+  'Organizations navigating growth, transformation, or scale',
+];
 ---
 <Base title="Home">
-  <h1>Where Strategy Meets Execution</h1>
-  <p>Straventis Advisory Group helps founders and leadership teams turn ideas into market-ready products.</p>
-  <p>We bring operator discipline, enterprise-grade rigor, and startup-speed execution to help you ship faster, reduce risk, and drive real business outcomes.</p>
-  <p><strong>We don't just advise. We build with you.</strong></p>
+  <section class="section">
+    <div class="wrap grid two">
+      <div>
+        <p class="eyebrow">Straventis Advisory Group</p>
+        <h1>Where Strategy Meets Execution</h1>
+        <p class="lead">Straventis Advisory Group helps founders and leadership teams turn ideas into market-ready products.</p>
+        <p>We bring operator discipline, enterprise-grade rigor, and startup-speed execution to help you ship faster, reduce risk, and drive real business outcomes.</p>
+        <p class="callout">We don’t just advise. We build with you.</p>
+        <p><a class="btn" href={url('/book')}>Book a call</a> &nbsp; <a class="btn ghost" href={url('/why-us')}>Why Straventis</a></p>
+      </div>
+      <img class="rounded" src={images.homeHero} alt="" width="1400" height="763" />
+    </div>
+  </section>
+  <section class="section soft">
+    <div class="wrap grid two">
+      <div class="card">
+        <h3>What We Do</h3>
+        <ul class="checklist">{whatWeDo.map((i) => <li>{i}</li>)}</ul>
+      </div>
+      <div class="card">
+        <h3>Who We Work With</h3>
+        <ul class="checklist">{whoWeWorkWith.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+  <ContactCta />
 </Base>

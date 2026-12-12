@@ -1,10 +1,7 @@
 [
-  { "slug": "products", "title": "Products", "group": "main" },
-  { "slug": "industries", "title": "Industries", "group": "main" },
-  { "slug": "capabilities", "title": "Capabilities", "group": "main" },
-  { "slug": "case-studies", "title": "Case Studies", "group": "main" },
-  { "slug": "about-us", "title": "About Us", "group": "main" },
-  { "slug": "book", "title": "Book a Call", "group": "main" },
+  { "slug": "industries", "title": "Industries", "group": "main", "intro": "The industries we serve." },
+  { "slug": "capabilities", "title": "Capabilities", "group": "main", "intro": "How we help teams turn strategy into shipped products." },
+  { "slug": "case-studies", "title": "Case Studies", "group": "main", "intro": "Examples of our work with clients." },
   { "slug": "automotive", "title": "Automotive", "group": "industries" },
   { "slug": "media-technology", "title": "Media & Technology", "group": "industries" },
   { "slug": "information-technology", "title": "Information Technology", "group": "industries" },
@@ -16,12 +13,8 @@
   { "slug": "produce-lifecycle-management-plm", "title": "Product Lifecycle Management (PLM)", "group": "capabilities" },
   { "slug": "project-management-office-pmo", "title": "Project Management Office (PMO)", "group": "capabilities" },
   { "slug": "organizational-management", "title": "Organizational Management", "group": "capabilities" },
-  { "slug": "about", "title": "About", "group": "about-us" },
-  { "slug": "why-us", "title": "Why Us", "group": "about-us" },
-  { "slug": "leadership-team", "title": "Leadership Team", "group": "about-us" },
   { "slug": "how-we-operate", "title": "How We Operate", "group": "about-us" },
   { "slug": "our-history", "title": "Our History", "group": "about-us" },
-  { "slug": "our-governance", "title": "Our Governance", "group": "about-us" },
-  { "slug": "careers", "title": "Careers", "group": "about-us" },
-  { "slug": "privacy-policy", "title": "Privacy Policy", "group": "legal" }
+  { "slug": "new-page", "title": "Purpose, Mission & Values", "group": "about-us" },
+  { "slug": "careers", "title": "Careers", "group": "about-us" }
 ]

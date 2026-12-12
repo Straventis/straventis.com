@@ -1,0 +1,39 @@
+:root {
+  --ink: #14213d; --ink-soft: #3d4a63; --muted: #6b7489; --line: #e3e7ef;
+  --bg: #ffffff; --bg-soft: #f5f7fb; --accent: #1f6feb; --accent-ink: #ffffff;
+  --radius: 10px; --max: 1120px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 17px; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); }
+h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 .6em; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 4vw, 3rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+h3 { font-size: 1.3rem; }
+h4 { font-size: 1.05rem; }
+p { margin: 0 0 1em; color: var(--ink-soft); }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+.section { padding: 4.5rem 0; }
+.section.soft { background: var(--bg-soft); }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 600; color: var(--accent); margin-bottom: .75rem; }
+.lead { font-size: 1.2rem; }
+.grid { display: grid; gap: 1.5rem; }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: center; }
+.grid.cards { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
+.card h4 { margin-bottom: .4em; }
+.card p:last-child { margin-bottom: 0; }
+.btn { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; padding: .75rem 1.3rem; border-radius: 8px; font-weight: 600; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.checklist { list-style: none; padding: 0; margin: 0; }
+.checklist li { padding: .55rem 0 .55rem 1.8rem; position: relative; border-bottom: 1px solid var(--line); color: var(--ink-soft); }
+.checklist li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.rounded { border-radius: var(--radius); }
+.callout { border-left: 4px solid var(--accent); padding: .5rem 1.25rem; font-size: 1.15rem; color: var(--ink); }
+.person { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; align-items: start; }
+.person img { border-radius: 50%; width: 180px; height: 180px; object-fit: cover; }
+@media (max-width: 640px) { .person { grid-template-columns: 1fr; } }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem; z-index: 10; }

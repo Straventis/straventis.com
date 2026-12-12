@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactCta from '../components/ContactCta.astro';
+import { images } from '../data/site';
+const helps = [
+  'Make clear, consistent decisions under uncertainty',
+  'Operate with transparency and accountability',
+  'Manage risk without slowing execution',
+  'Build credibility with clients, partners, and stakeholders',
+  'Scale thoughtfully without losing our values',
+];
+const philosophy = [
+  ['Clarity', 'Roles, authority and decisions are explicit.'],
+  ['Proportionate', 'Right-sized for a focused advisory firm.'],
+  ['Adaptive', 'Reviewed and refined as the firm evolves.'],
+  ['Value-Led', 'Anchored in ethics, integrity and respect.'],
+];
+const framework = [
+  ['Leadership & Accountability', 'Founder & Principal Consultant holds ultimate accountability for strategy, ethics, financial stewardship, and firm direction.'],
+  ['Decision Rights & Operating Authority', 'We define who decides, who contributes, and who executes across key areas.'],
+  ['Ethics & Professional Standards', 'Ethical concerns are addressed directly and promptly, without retaliation or avoidance.'],
+  ['Risk & Compliance Oversight', 'Risks are reviewed periodically and addressed through mitigation—not ignored or deferred.'],
+  ['Review, Learning & Continuous Improvement', 'Governance at Straventis is not static, and this ensures the firm remains aligned with its purpose while continuously improving how it operates.'],
+];
+---
+<Base title="Our Governance" description="Explore StraVentis Advisory Group's commitment to integrity, transparency, and ethical governance to foster trust and deliver sustainable client impact.">
+  <section class="section">
+    <div class="wrap grid two">
+      <div>
+        <p class="eyebrow">Our Governance</p>
+        <h1>Why Governance Matters</h1>
+        <p>At Straventis Advisory Group, governance is not a formality—it is how we protect trust, enable good decisions, and sustain impact. We are committed to creating positive, enduring change through our client work and through the way we operate as a firm.</p>
+        <p>As a values-driven organization, we regularly evaluate and evolve our governance to ensure that how we work today remains aligned with our purpose, mission, and values. Strong governance allows us to act with integrity, adapt responsibly, and hold ourselves to the highest professional and ethical standards—even as priorities shift and the firm grows.</p>
+      </div>
+      <div class="card">
+        <h4>Good governance helps Straventis:</h4>
+        <ul class="checklist">{helps.map((h) => <li>{h}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+  <section class="section soft">
+    <div class="wrap">
+      <h2>Our Governance Philosophy</h2>
+      <div class="grid cards">{philosophy.map(([h, p]) => <div class="card"><h4>{h}</h4><p>{p}</p></div>)}</div>
+      <p style="margin-top:1.5rem" class="callout">Governance at Straventis exists to enable better outcomes, not to create bureaucracy.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid two">
+      <div>
+        <h2>Straventis Governance Framework</h2>
+        {framework.map(([h, p]) => <div style="margin-bottom:1.2rem"><h4>{h}</h4><p>{p}</p></div>)}
+      </div>
+      <img class="rounded" src={images.governanceFramework} alt="Straventis governance framework" width="940" height="513" />
+    </div>
+  </section>
+  <ContactCta />
+</Base>
