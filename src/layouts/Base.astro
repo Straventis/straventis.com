@@ -20,6 +20,7 @@ const fullTitle = title === 'Home' ? 'Straventis Advisory Group | Where Strategy
     <meta name="description" content={description} />
     {sandbox && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#ffffff" />
+    <script is:inline>document.documentElement.classList.add(location.search.includes('static') ? 'static' : 'js');</script>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
