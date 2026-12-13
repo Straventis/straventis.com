@@ -4,9 +4,11 @@ name: Sandbox preview (GitHub Pages)
 #   /straventis.com/      <- the `sandbox` branch (current content build)
 #   /straventis.com/v2/   <- the `redesign` branch (new minimalist design)
 # A push to either branch rebuilds both, so neither preview overwrites the other.
+# Pushes to `redesign` don't deploy on their own (the Pages environment only
+# accepts `sandbox`); run this workflow on `sandbox` to refresh both previews.
 on:
   push:
-    branches: [sandbox, redesign]
+    branches: [sandbox]
   workflow_dispatch:
 
 permissions:
