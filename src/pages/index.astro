@@ -1,47 +1,115 @@
 ---
 import Base from '../layouts/Base.astro';
-import ContactCta from '../components/ContactCta.astro';
+import Flow from '../components/art/Flow.astro';
+import Orbit from '../components/art/Orbit.astro';
+import Bars from '../components/art/Bars.astro';
+import Pulse from '../components/art/Pulse.astro';
+import Compass from '../components/art/Compass.astro';
 import { url } from '../lib/url';
-import { images } from '../data/site';
-const whatWeDo = [
-  'Product Strategy & Roadmapping',
-  'Go-To-Market Strategy & Launch Readiness',
-  'Product Operating Models & Delivery Rhythms',
-  'Cross-Functional Alignment & Execution',
-  'Executive Coaching & Career Mentorship',
-];
-const whoWeWorkWith = [
-  'Founders and leadership teams',
-  'Small and mid-sized businesses',
-  'Product, engineering, and operations leaders',
-  'Organizations navigating growth, transformation, or scale',
+const audiences = [
+  ['Founders', 'and leadership teams'],
+  ['Small & mid-sized', 'businesses'],
+  ['Product, engineering', 'and operations leaders'],
+  ['Organizations', 'navigating growth, transformation, or scale'],
 ];
 ---
 <Base title="Home">
-  <section class="section">
-    <div class="wrap grid two">
-      <div>
-        <p class="eyebrow">Straventis Advisory Group</p>
-        <h1>Where Strategy Meets Execution</h1>
-        <p class="lead">Straventis Advisory Group helps founders and leadership teams turn ideas into market-ready products.</p>
-        <p>We bring operator discipline, enterprise-grade rigor, and startup-speed execution to help you ship faster, reduce risk, and drive real business outcomes.</p>
-        <p class="callout">We don’t just advise. We build with you.</p>
-        <p><a class="btn" href={url('/book')}>Book a call</a> &nbsp; <a class="btn ghost" href={url('/why-us')}>Why Straventis</a></p>
-      </div>
-      <img class="rounded" src={images.homeHero} alt="" width="1400" height="763" />
+  <!-- Hero -->
+  <section class="band hero center">
+    <div class="wrap">
+      <p class="eyebrow reveal">Straventis Advisory Group</p>
+      <h1 class="display reveal">Strategy.<br /><span class="gradient-text">Shipped.</span></h1>
+      <p class="sub reveal" style="max-width:700px;margin:1.2rem auto 0">We help founders and leadership teams turn ideas into market-ready products.</p>
+      <div class="links reveal"><a href={url('/book')}>Book a call</a><a href={url('/why-us')}>See how we work</a></div>
+      <div class="hero-art reveal"><Flow /></div>
     </div>
   </section>
-  <section class="section soft">
-    <div class="wrap grid two">
-      <div class="card">
-        <h3>What We Do</h3>
-        <ul class="checklist">{whatWeDo.map((i) => <li>{i}</li>)}</ul>
-      </div>
-      <div class="card">
-        <h3>Who We Work With</h3>
-        <ul class="checklist">{whoWeWorkWith.map((i) => <li>{i}</li>)}</ul>
+
+  <!-- Statement -->
+  <section class="band night center">
+    <div class="wrap" style="max-width:900px">
+      <h2 class="headline reveal">We don’t just advise.<br /><span class="gradient-text">We build with you.</span></h2>
+      <p class="sub reveal" style="margin-top:1.4rem;color:#a1a1a6">Operator discipline, enterprise-grade rigor, and startup-speed execution, so you ship faster, reduce risk, and drive real business outcomes.</p>
+    </div>
+  </section>
+
+  <!-- What we do -->
+  <section class="band">
+    <div class="wrap">
+      <h2 class="headline center reveal" style="margin-bottom:3rem">What we do.</h2>
+      <div class="tiles">
+        <article class="tile reveal">
+          <p class="eyebrow">Product Strategy & Roadmapping</p>
+          <h3 class="title">From vision to a plan your team can build.</h3>
+          <div class="art"><Orbit /></div>
+        </article>
+        <article class="tile night reveal">
+          <p class="eyebrow" style="color:#86868b">Go-To-Market & Launch Readiness</p>
+          <h3 class="title">Launch with momentum, not hope.</h3>
+          <div class="art"><Bars /></div>
+        </article>
+        <article class="tile night reveal">
+          <p class="eyebrow" style="color:#86868b">Operating Models & Delivery Rhythms</p>
+          <h3 class="title">A cadence that keeps everyone shipping.</h3>
+          <div class="art"><Pulse /></div>
+        </article>
+        <article class="tile reveal">
+          <p class="eyebrow">Executive Coaching & Career Mentorship</p>
+          <h3 class="title">Leaders who find true north, faster.</h3>
+          <div class="art"><Compass /></div>
+        </article>
       </div>
     </div>
   </section>
-  <ContactCta />
+
+  <!-- Who we work with -->
+  <section class="band mist">
+    <div class="wrap">
+      <h2 class="headline center reveal">Who we work with.</h2>
+      <div class="aud">
+        {audiences.map(([a, b]) => <div class="reveal"><p class="aud-big">{a}</p><p>{b}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="band">
+    <div class="wrap">
+      <h2 class="headline center reveal" style="margin-bottom:3rem">Built by Straventis.</h2>
+      <div class="tiles">
+        <a class="tile product night reveal" href="https://aurix.straventis.com">
+          <p class="eyebrow" style="color:#86868b">AURI-X</p>
+          <h3 class="title">A personal intelligence layer.</h3>
+          <p>The model is rented. The workspace doesn’t have to be.</p>
+          <span class="more">Learn more ›</span>
+        </a>
+        <a class="tile product reveal" href="https://contentiq.straventis.com">
+          <p class="eyebrow">ContentIQ</p>
+          <h3 class="title">Stop collecting metrics.<br />Start reading the signal.</h3>
+          <p>Content intelligence for better decisions.</p>
+          <span class="more">Learn more ›</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="band mist center">
+    <div class="wrap" style="max-width:760px">
+      <h2 class="headline reveal">Let’s build what’s next.</h2>
+      <p class="sub reveal" style="margin-top:1rem">Tell us what you’re working on. We’ll take it from idea to market.</p>
+      <p class="reveal" style="margin-top:2rem"><a class="pill" href={url('/book')}>Book a call</a></p>
+    </div>
+  </section>
 </Base>
+<style>
+  .hero { padding-bottom: 3rem; }
+  .hero-art { margin-top: 3.5rem; }
+  .aud { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.5rem; margin-top: 3.5rem; }
+  .aud-big { font-size: 1.6rem; font-weight: 700; color: var(--ink); letter-spacing: -0.03em; }
+  .product { min-height: 360px; color: inherit; padding-bottom: 2.6rem; }
+  .product:hover { text-decoration: none; transform: scale(1.01); }
+  .product { transition: transform .4s ease; }
+  .more { margin-top: auto; color: var(--brand); font-size: 1.1rem; padding-top: 1.5rem; }
+  .tile.night .more { color: var(--glow); }
+</style>

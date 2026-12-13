@@ -1,8 +1,12 @@
 name: Sandbox preview (GitHub Pages)
 
+# One GitHub Pages site holds two previews:
+#   /straventis.com/      <- the `sandbox` branch (current content build)
+#   /straventis.com/v2/   <- the `redesign` branch (new minimalist design)
+# A push to either branch rebuilds both, so neither preview overwrites the other.
 on:
   push:
-    branches: [sandbox]
+    branches: [sandbox, redesign]
   workflow_dispatch:
 
 permissions:
@@ -19,17 +23,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: sandbox, path: sandbox }
+      - uses: actions/checkout@v4
+        with: { ref: redesign, path: redesign }
       - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-        env:
-          SANDBOX: '1'
+        with: { node-version: 22 }
+      - name: Build sandbox
+        working-directory: sandbox
+        run: npm ci && npm run build
+        env: { SANDBOX: '1', BASE_PATH: /straventis.com }
+      - name: Build redesign
+        working-directory: redesign
+        run: npm ci && npm run build
+        env: { SANDBOX: '1', BASE_PATH: /straventis.com/v2 }
+      - name: Combine
+        run: |
+          mkdir site
+          cp -r sandbox/dist/. site/
+          mkdir -p site/v2
+          cp -r redesign/dist/. site/v2/
       - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
+        with: { path: site }
   deploy:
     needs: build
     runs-on: ubuntu-latest

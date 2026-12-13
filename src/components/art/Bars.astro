@@ -1,0 +1,14 @@
+---
+// Go-to-market: momentum building to launch.
+---
+<svg class="bars" viewBox="0 0 280 200" aria-hidden="true">
+  <defs><linearGradient id="bg2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7a5cff"/><stop offset="1" stop-color="#5fd4ff"/></linearGradient></defs>
+  {[40, 70, 60, 105, 130, 175].map((h, i) => (
+    <rect x={18 + i * 44} y={190 - h} width="28" height={h} rx="8" fill="url(#bg2)" style={`animation-delay:${i * 0.12}s`} />
+  ))}
+</svg>
+<style>
+  .bars { width: 260px; }
+  .bars rect { transform-box: fill-box; transform-origin: bottom; animation: grow 3.2s cubic-bezier(.3,.8,.2,1) infinite; }
+  @keyframes grow { 0% { transform: scaleY(.08); opacity: .4; } 40%, 80% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(.08); opacity: .4; } }
+</style>

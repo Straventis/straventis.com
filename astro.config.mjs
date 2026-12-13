@@ -7,7 +7,7 @@ const sandbox = process.env.SANDBOX === '1';
 // Fully static output, served by Cloudflare Workers static assets in production.
 export default defineConfig({
   site: sandbox ? 'https://straventis.github.io' : 'https://straventis.com',
-  base: sandbox ? '/straventis.com' : '/',
+  base: sandbox ? (process.env.BASE_PATH || '/straventis.com') : '/',
   output: 'static',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
