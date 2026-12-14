@@ -1,0 +1,39 @@
+---
+// "What we do" as a product board; one card keeps moving from Backlog to Shipped.
+const cols = [
+  ['Backlog', [['Executive Coaching & Career Mentorship', 'y']]],
+  ['In progress', [['Product Operating Models & Delivery Rhythms', 'g'], ['Cross-Functional Alignment & Execution', 'b']]],
+  ['Shipped', [['Product Strategy & Roadmapping', 'p'], ['Go-To-Market Strategy & Launch Readiness', 'y']]],
+];
+---
+<div class="board">
+  {cols.map(([name, cards], ci) => (
+    <div class="col reveal">
+      <div class="col-head mono"><span>{name}</span><span class="count">{(cards as string[][]).length + (ci === 2 ? 1 : 0)}</span></div>
+      {(cards as string[][]).map(([t, c]) => <div class={`sticky ${c}`}>{t}</div>)}
+      {ci === 0 && <div class="ghost"></div>}
+    </div>
+  ))}
+  <div class="sticky mover o" aria-hidden="true">Your next product</div>
+</div>
+<style>
+  .board { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 3rem; }
+  .col { background: rgba(255, 253, 248, .7); border: 1.5px solid var(--ink); border-radius: 8px; padding: 1rem; min-height: 360px; }
+  .col-head { display: flex; justify-content: space-between; font-size: .72rem; padding-bottom: .8rem; margin-bottom: 1rem; border-bottom: 1.5px solid var(--ink); }
+  .count { background: var(--ink); color: var(--paper); padding: 0 .4rem; border-radius: 3px; }
+  .sticky { font-family: var(--serif); font-size: 1.05rem; line-height: 1.3; padding: 1rem; margin-bottom: .9rem; box-shadow: 3px 4px 0 rgba(0,0,0,.15); }
+  .sticky.y { background: #ffe58a; transform: rotate(-1.2deg); }
+  .sticky.g { background: #b6ecd6; transform: rotate(1deg); }
+  .sticky.b { background: #c9dcff; transform: rotate(-.6deg); }
+  .sticky.p { background: #ffd0e0; transform: rotate(.8deg); }
+  .sticky.o { background: var(--signal); color: #fff; font-weight: 600; }
+  .ghost { height: 64px; border: 1.5px dashed var(--line); border-radius: 4px; }
+  .mover { position: absolute; width: calc((100% - 2.4rem) / 3 - 2rem); left: 1rem; top: 9.6rem; animation: move 9s cubic-bezier(.65,0,.35,1) infinite; z-index: 2; }
+  @keyframes move {
+    0%, 12% { transform: translate(0, 0) rotate(-2deg); }
+    30%, 45% { transform: translate(calc(100% + 3.2rem), 9.5rem) rotate(2deg); }
+    63%, 92% { transform: translate(calc(200% + 6.4rem), 14.5rem) rotate(-1deg); }
+    100% { transform: translate(0, 0) rotate(-2deg); }
+  }
+  @media (max-width: 860px) { .board { grid-template-columns: 1fr; } .mover { display: none; } .col { min-height: 0; } }
+</style>

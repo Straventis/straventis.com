@@ -1,0 +1,32 @@
+---
+// The Straventis lifecycle as a product roadmap with a moving "you are here" marker.
+const stages = [
+  ['01', 'Discover', 'Customer-backed validation, data and rapid iteration.'],
+  ['02', 'Define', 'Problem-solution fit, MVP scope and success metrics.'],
+  ['03', 'Build', 'Operating models and delivery rhythms that keep teams shipping.'],
+  ['04', 'Launch', 'Go-to-market strategy and launch readiness.'],
+  ['05', 'Scale', 'Portfolio prioritization, governance and post-launch learning.'],
+];
+---
+<div class="road">
+  <div class="track"><span class="runner"></span></div>
+  <ol class="stages">
+    {stages.map(([n, t, d], i) => (
+      <li class="reveal" style={`--i:${i}`}><span class="dot"></span><span class="mono num">{n}</span><h3 class="h-md">{t}</h3><p>{d}</p></li>
+    ))}
+  </ol>
+</div>
+<style>
+  .road { position: relative; margin-top: 3.5rem; }
+  .track { position: absolute; left: 0; right: 0; top: 9px; height: 2px; background: repeating-linear-gradient(90deg, #8fb0dd 0 10px, transparent 10px 18px); }
+  .runner { position: absolute; top: -9px; width: 20px; height: 20px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 6px rgba(255, 91, 46, .25); animation: run 10s cubic-bezier(.6,0,.4,1) infinite; }
+  @keyframes run { 0% { left: 0%; } 18%, 22% { left: 22%; } 38%, 42% { left: 42%; } 58%, 62% { left: 62%; } 78%, 82% { left: 82%; } 100% { left: calc(100% - 20px); } }
+  .stages { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; }
+  .stages li { padding-top: 2.4rem; position: relative; transition-delay: calc(var(--i) * .1s); }
+  .dot { position: absolute; top: 2px; left: 0; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #8fb0dd; background: var(--bp); }
+  .num { color: var(--signal-2); }
+  .stages h3 { margin: .35rem 0 .5rem; color: #fff; }
+  .stages p { font-size: .95rem; }
+  @media (max-width: 860px) { .stages { grid-template-columns: 1fr 1fr; } .track { display: none; } }
+  @media (max-width: 520px) { .stages { grid-template-columns: 1fr; } }
+</style>

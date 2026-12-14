@@ -1,117 +1,167 @@
 ---
 import Base from '../layouts/Base.astro';
-import Flow from '../components/art/Flow.astro';
-import Orbit from '../components/art/Orbit.astro';
-import Bars from '../components/art/Bars.astro';
-import Pulse from '../components/art/Pulse.astro';
-import Compass from '../components/art/Compass.astro';
+import SpecCard from '../components/bp/SpecCard.astro';
+import Roadmap from '../components/bp/Roadmap.astro';
+import Board from '../components/bp/Board.astro';
 import { url } from '../lib/url';
-const audiences = [
-  ['Founders', 'and leadership teams'],
-  ['Small & mid-sized', 'businesses'],
-  ['Product, engineering', 'and operations leaders'],
-  ['Organizations', 'navigating growth, transformation, or scale'],
+const personas = [
+  ['Founder', 'and leadership teams', 'Has the vision. Needs a plan the team can build against.'],
+  ['SMB', 'small & mid-sized business', 'Limited resources, tight timelines, high stakes.'],
+  ['Leader', 'product, engineering, ops', 'Needs alignment across functions and a delivery rhythm.'],
+  ['Org', 'in growth or transformation', 'Scaling without losing focus, quality or values.'],
+];
+const principles = [
+  ['Productization, not just advice', 'Problem-solution fit, MVP scope, success metrics and plans teams can build against immediately.'],
+  ['Enterprise rigor, SMB pragmatism', 'Fortune-500 product maturity, tailored to real-world constraints.'],
+  ['Outcome-driven', 'Measured in time-to-market, adoption and ROI, not hours billed.'],
+  ['Operator mindset', 'Led by practitioners who have built and launched real products.'],
 ];
 ---
 <Base title="Home">
   <!-- Hero -->
-  <section class="band hero center">
+  <section class="section hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <p class="tag">Product consulting · Straventis Advisory Group</p>
+        <h1 class="h-xl">Ideas in.<br /><span class="mark">Products</span> out.</h1>
+        <p class="lede" style="margin-top:1.4rem">We help founders and leadership teams turn ideas into market-ready products, with operator discipline, enterprise-grade rigor and startup-speed execution.</p>
+        <div class="cta-row"><a class="btn solid" href={url('/book')}>Start a project →</a><a class="btn" href="#roadmap">See our roadmap</a></div>
+      </div>
+      <div class="reveal"><SpecCard /></div>
+    </div>
+    <div class="wrap ticker mono" aria-hidden="true"><div class="tick-in">
+      {Array.from({ length: 2 }).map(() => <span>Discovery · Validation · MVP scope · Roadmaps · Delivery rhythms · Go-to-market · Launch readiness · Post-launch learning · Executive coaching · </span>)}
+    </div></div>
+  </section>
+
+  <!-- Roadmap -->
+  <section class="section blueprint" id="roadmap">
     <div class="wrap">
-      <p class="eyebrow reveal">Straventis Advisory Group</p>
-      <h1 class="display reveal">Strategy.<br /><span class="gradient-text">Shipped.</span></h1>
-      <p class="sub reveal" style="max-width:700px;margin:1.2rem auto 0">We help founders and leadership teams turn ideas into market-ready products.</p>
-      <div class="links reveal"><a href={url('/book')}>Book a call</a><a href={url('/why-us')}>See how we work</a></div>
-      <div class="hero-art reveal"><Flow /></div>
+      <p class="tag reveal">The Straventis roadmap</p>
+      <h2 class="h-lg reveal" style="max-width:760px">From first idea to scale, we own the whole lifecycle with you.</h2>
+      <Roadmap />
     </div>
   </section>
 
-  <!-- Statement -->
-  <section class="band night center">
-    <div class="wrap" style="max-width:900px">
-      <h2 class="headline reveal">We don’t just advise.<br /><span class="gradient-text">We build with you.</span></h2>
-      <p class="sub reveal" style="margin-top:1.4rem;color:#a1a1a6">Operator discipline, enterprise-grade rigor, and startup-speed execution, so you ship faster, reduce risk, and drive real business outcomes.</p>
+  <!-- Board -->
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <p class="tag reveal">What we do</p>
+          <h2 class="h-lg reveal">We don’t just advise.<br />We <span class="mark">build with you.</span></h2>
+        </div>
+        <p class="lede reveal">Five services, one board. Everything we take on moves from backlog to shipped, with you in the room.</p>
+      </div>
+      <Board />
     </div>
   </section>
 
-  <!-- What we do -->
-  <section class="band">
+  <!-- Personas -->
+  <section class="section" style="background:var(--paper-2)">
     <div class="wrap">
-      <h2 class="headline center reveal" style="margin-bottom:3rem">What we do.</h2>
-      <div class="tiles">
-        <article class="tile reveal">
-          <p class="eyebrow">Product Strategy & Roadmapping</p>
-          <h3 class="title">From vision to a plan your team can build.</h3>
-          <div class="art"><Orbit /></div>
-        </article>
-        <article class="tile night reveal">
-          <p class="eyebrow" style="color:#86868b">Go-To-Market & Launch Readiness</p>
-          <h3 class="title">Launch with momentum, not hope.</h3>
-          <div class="art"><Bars /></div>
-        </article>
-        <article class="tile night reveal">
-          <p class="eyebrow" style="color:#86868b">Operating Models & Delivery Rhythms</p>
-          <h3 class="title">A cadence that keeps everyone shipping.</h3>
-          <div class="art"><Pulse /></div>
-        </article>
-        <article class="tile reveal">
-          <p class="eyebrow">Executive Coaching & Career Mentorship</p>
-          <h3 class="title">Leaders who find true north, faster.</h3>
-          <div class="art"><Compass /></div>
-        </article>
+      <p class="tag reveal">Who we work with</p>
+      <h2 class="h-lg reveal">Our user personas.</h2>
+      <div class="personas">
+        {personas.map(([a, b, c], i) => (
+          <article class="persona reveal" style={`--i:${i}`}>
+            <div class="avatar mono">{a.slice(0, 2)}</div>
+            <p class="mono persona-id">Persona {String(i + 1).padStart(2, '0')}</p>
+            <h3 class="h-md">{a}</h3>
+            <p class="persona-sub">{b}</p>
+            <p>{c}</p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- Who we work with -->
-  <section class="band mist">
-    <div class="wrap">
-      <h2 class="headline center reveal">Who we work with.</h2>
-      <div class="aud">
-        {audiences.map(([a, b]) => <div class="reveal"><p class="aud-big">{a}</p><p>{b}</p></div>)}
+  <!-- Principles -->
+  <section class="section">
+    <div class="wrap principles">
+      <div>
+        <p class="tag reveal">Why Straventis</p>
+        <h2 class="h-lg reveal">Our operating principles.</h2>
+        <p class="reveal" style="margin-top:1rem"><a class="btn" href={url('/why-us')}>Read the full spec →</a></p>
       </div>
+      <ol class="plist">
+        {principles.map(([h, p], i) => <li class="reveal"><span class="mono">P{i + 1}</span><div><h3 class="h-md">{h}</h3><p>{p}</p></div></li>)}
+      </ol>
     </div>
   </section>
 
-  <!-- Products -->
-  <section class="band">
+  <!-- Release notes -->
+  <section class="section blueprint">
     <div class="wrap">
-      <h2 class="headline center reveal" style="margin-bottom:3rem">Built by Straventis.</h2>
-      <div class="tiles">
-        <a class="tile product night reveal" href="https://aurix.straventis.com">
-          <p class="eyebrow" style="color:#86868b">AURI-X</p>
-          <h3 class="title">A personal intelligence layer.</h3>
+      <p class="tag reveal">Release notes</p>
+      <h2 class="h-lg reveal">We ship our own products, too.</h2>
+      <div class="releases">
+        <a class="release reveal" href="https://aurix.straventis.com">
+          <div class="rel-head mono"><span>AURI-X</span><span class="ver">v0.1 · Foundation complete</span></div>
+          <h3 class="h-md">A personal intelligence layer.</h3>
           <p>The model is rented. The workspace doesn’t have to be.</p>
-          <span class="more">Learn more ›</span>
+          <ul class="mono"><li>+ One interface, any provider</li><li>+ Data stays in storage you own</li><li>+ Foundation for agents and memory</li></ul>
+          <span class="mono more">View release →</span>
         </a>
-        <a class="tile product reveal" href="https://contentiq.straventis.com">
-          <p class="eyebrow">ContentIQ</p>
-          <h3 class="title">Stop collecting metrics.<br />Start reading the signal.</h3>
-          <p>Content intelligence for better decisions.</p>
-          <span class="more">Learn more ›</span>
+        <a class="release reveal" href="https://contentiq.straventis.com">
+          <div class="rel-head mono"><span>ContentIQ</span><span class="ver">v3.1 · Live</span></div>
+          <h3 class="h-md">Content intelligence for better decisions.</h3>
+          <p>Stop collecting metrics. Start reading the signal.</p>
+          <ul class="mono"><li>+ Performance, audience and patterns in one view</li><li>+ 4 LLMs tested, picked on cost per correct label</li></ul>
+          <span class="mono more">View release →</span>
         </a>
       </div>
     </div>
   </section>
 
   <!-- CTA -->
-  <section class="band mist center">
-    <div class="wrap" style="max-width:760px">
-      <h2 class="headline reveal">Let’s build what’s next.</h2>
-      <p class="sub reveal" style="margin-top:1rem">Tell us what you’re working on. We’ll take it from idea to market.</p>
-      <p class="reveal" style="margin-top:2rem"><a class="pill" href={url('/book')}>Book a call</a></p>
+  <section class="section cta">
+    <div class="wrap">
+      <div class="ticket reveal">
+        <div class="ticket-l">
+          <p class="mono" style="color:var(--signal)">New ticket · Priority: High</p>
+          <h2 class="h-lg">Your v1.0 starts here.</h2>
+          <p class="lede" style="margin-top:.8rem">Tell us what you’re building. We’ll help you scope it, ship it and scale it.</p>
+        </div>
+        <div class="ticket-r"><a class="btn solid" href={url('/book')}>Book a call →</a><a class="btn" href="mailto:info@straventis.com">info@straventis.com</a></div>
+      </div>
     </div>
   </section>
 </Base>
 <style>
-  .hero { padding-bottom: 3rem; }
-  .hero-art { margin-top: 3.5rem; }
-  .aud { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.5rem; margin-top: 3.5rem; }
-  .aud-big { font-size: 1.6rem; font-weight: 700; color: var(--ink); letter-spacing: -0.03em; }
-  .product { min-height: 360px; color: var(--ink); padding-bottom: 2.6rem; }
-  .product.night { color: #f5f5f7; }
-  .aud p:not(.aud-big) { font-size: 1.05rem; margin-top: .3rem; }
-  .product:hover { text-decoration: none; transform: scale(1.01); }
-  .product { transition: transform .4s ease; }
-  .more { margin-top: auto; color: var(--brand); font-size: 1.1rem; padding-top: 1.5rem; }
-  .tile.night .more { color: var(--glow); }
+  .hero { padding-top: clamp(3.5rem, 8vw, 6rem); padding-bottom: 2rem; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+  .hero h1 { margin-top: 1rem; }
+  .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+  .ticker { margin-top: 5rem; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); overflow: hidden; white-space: nowrap; font-size: .8rem; padding: .8rem 0; }
+  .tick-in { display: inline-block; animation: tick 40s linear infinite; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+  .split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: end; }
+  @media (max-width: 800px) { .split { grid-template-columns: 1fr; } }
+  .personas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; margin-top: 2.5rem; }
+  .persona { background: #fffdf8; border: 1.5px solid var(--ink); border-radius: 8px; padding: 1.4rem; box-shadow: 6px 6px 0 var(--ink); transition-delay: calc(var(--i) * .08s); }
+  .avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--signal); color: #fff; display: grid; place-items: center; font-weight: 700; margin-bottom: 1rem; text-transform: uppercase; }
+  .persona-id { color: var(--ink-3); font-size: .68rem; }
+  .persona h3 { margin: .3rem 0 .1rem; }
+  .persona-sub { font-family: var(--mono); font-size: .74rem; color: var(--signal); margin: 0 0 .7rem !important; text-transform: uppercase; }
+  .principles { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; }
+  @media (max-width: 860px) { .principles { grid-template-columns: 1fr; } }
+  .plist { list-style: none; padding: 0; margin: 0; }
+  .plist li { display: grid; grid-template-columns: 56px 1fr; gap: 1rem; padding: 1.4rem 0; border-top: 1.5px solid var(--ink); }
+  .plist .mono { color: var(--signal); font-size: .9rem; padding-top: .3rem; }
+  .plist h3 { margin-bottom: .35rem; }
+  .releases { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  .release { display: block; text-decoration: none; color: #e8f0ff; border: 1.5px solid #8fb0dd; border-radius: 8px; padding: 1.6rem; background: rgba(15, 42, 74, .6); transition: transform .2s, border-color .2s; }
+  .release:hover { transform: translateY(-4px); border-color: var(--signal); }
+  .rel-head { display: flex; justify-content: space-between; font-size: .72rem; color: #8fb0dd; margin-bottom: 1.2rem; }
+  .ver { color: var(--signal-2); }
+  .release h3 { color: #fff; margin-bottom: .4rem; }
+  .release ul { list-style: none; padding: 0; margin: 1.2rem 0; font-size: .74rem; color: var(--mint); text-transform: none; }
+  .release li { padding: .2rem 0; }
+  .more { color: var(--signal); font-size: .75rem; }
+  .ticket { display: grid; grid-template-columns: 1.6fr 1fr; background: #fffdf8; border: 1.5px solid var(--ink); border-radius: 10px; box-shadow: 10px 10px 0 var(--ink); overflow: hidden; }
+  .ticket-l { padding: 2.5rem; border-right: 2px dashed var(--ink); }
+  .ticket-r { padding: 2.5rem; display: flex; flex-direction: column; gap: 1rem; justify-content: center; align-items: flex-start; background: var(--paper-2); }
+  @media (max-width: 800px) { .ticket { grid-template-columns: 1fr; } .ticket-l { border-right: 0; border-bottom: 2px dashed var(--ink); } }
 </style>
