@@ -12,6 +12,9 @@ export const images = {
   santhosh: url('/images/santhosh.webp'),
 };
 
+// Founder's LinkedIn profile URL. Empty until the person confirms it; the icon only shows once set.
+export const linkedin = '';
+
 export const contact = {
   email: 'info@straventis.com',
   phone: '+1 (919) 298-2963',
