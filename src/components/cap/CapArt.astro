@@ -1,0 +1,59 @@
+---
+// Original animated graphics for the capability tiles. `dark` switches stroke colors for night tiles.
+const { art, dark } = Astro.props as { art: string; dark?: boolean };
+const line = dark ? '#3a3a40' : '#d2d2d7';
+const card = dark ? '#1c1c20' : '#fff';
+const id = `cg-${art}`;
+const layers = [[40, [50, 100, 150]], [130, [30, 80, 120, 170]], [220, [70, 130]]] as [number, number[]][];
+const links: [number, number, number, number][] = [];
+for (let l = 0; l < layers.length - 1; l++) for (const y1 of layers[l][1]) for (const y2 of layers[l + 1][1]) links.push([layers[l][0], y1, layers[l + 1][0], y2]);
+---
+<svg class={`cap cap-${art}`} viewBox="0 0 260 200" aria-hidden="true">
+  <defs><linearGradient id={id} x1="0" x2="1"><stop offset="0" stop-color="#2a6df4"/><stop offset=".55" stop-color="#7a5cff"/><stop offset="1" stop-color="#5fd4ff"/></linearGradient></defs>
+  {art === 'neural' && <>
+    {links.map(([x1, y1, x2, y2]) => <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={line} stroke-width="1.5"/>)}
+    {links.filter((_, i) => i % 3 === 0).map(([x1, y1, x2, y2], i) => <circle r="3.5" fill={i % 2 ? '#5fd4ff' : '#7a5cff'}><animateMotion dur="1.8s" repeatCount="indefinite" begin={`${(i * 0.27) % 1.8}s`} path={`M${x1} ${y1} L${x2} ${y2}`}/></circle>)}
+    {layers.flatMap(([x, ys], l) => ys.map((y, i) => <circle class="nn" cx={x} cy={y} r={l === 2 ? 13 : 10} fill={l === 2 ? `url(#${id})` : card} stroke={l === 2 ? 'none' : line} stroke-width="2" style={`animation-delay:${(l * 0.5 + i * 0.2)}s`}/>))}
+  </>}
+  {art === 'steps' && <>
+    {[0, 1, 2, 3, 4].map((i) => <rect x={20 + i * 46} y={170 - (i + 1) * 28} width="40" height={(i + 1) * 28} rx="8" fill={i === 4 ? `url(#${id})` : (dark ? '#2a2a30' : '#ececf0')}/>)}
+    <circle class="climber" r="9" fill="#5fd4ff" cx="40" cy="130"/>
+  </>}
+  {art === 'cycle' && <>
+    <circle cx="130" cy="100" r="70" fill="none" stroke={line} stroke-width="12"/>
+    <circle class="spinarc" cx="130" cy="100" r="70" fill="none" stroke={`url(#${id})`} stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="22 3"/>
+    {['Plan', 'Do', 'Check', 'Act'].map((t, i) => <text x={130 + Math.cos((i * 90 - 90) * Math.PI / 180) * 34} y={104 + Math.sin((i * 90 - 90) * Math.PI / 180) * 34} text-anchor="middle" font-size="13" font-weight="600" fill={dark ? '#a1a1a6' : '#6e6e73'}>{t}</text>)}
+  </>}
+  {art === 'curve' && <>
+    <line x1="20" y1="170" x2="245" y2="170" stroke={line} stroke-width="2"/>
+    {[70, 120, 170, 220].map((x) => <line x1={x} y1="30" x2={x} y2="170" stroke={line} stroke-width="1.5" stroke-dasharray="3 5"/>)}
+    <path id="plc" d="M20 165 C 60 165, 80 150, 100 110 S 140 40, 170 40 S 215 70, 245 140" fill="none" stroke={`url(#${id})`} stroke-width="5" stroke-linecap="round"/>
+    <circle r="8" fill="#fff" stroke="#7a5cff" stroke-width="4"><animateMotion dur="5s" repeatCount="indefinite" path="M20 165 C 60 165, 80 150, 100 110 S 140 40, 170 40 S 215 70, 245 140"/></circle>
+  </>}
+  {art === 'gantt' && <>
+    {[[20, 120], [60, 110], [110, 100], [150, 80], [40, 170]].map(([x, w], i) => <>
+      <rect x="20" y={30 + i * 30} width="220" height="16" rx="8" fill={dark ? '#2a2a30' : '#ececf0'}/>
+      <rect class="gbar" x={x} y={30 + i * 30} width={w} height="16" rx="8" fill={`url(#${id})`} style={`animation-delay:${i * 0.35}s`}/>
+    </>)}
+    <line class="today" x1="130" y1="20" x2="130" y2="180" stroke="#5fd4ff" stroke-width="2"/>
+  </>}
+  {art === 'tree' && <>
+    {[[130, 40, 60, 105], [130, 40, 130, 105], [130, 40, 200, 105], [60, 105, 30, 165], [60, 105, 90, 165], [200, 105, 170, 165], [200, 105, 230, 165]].map(([x1, y1, x2, y2]) => <path d={`M${x1} ${y1 + 14} V${(y1 + y2) / 2 + 7} H${x2} V${y2 - 14}`} fill="none" stroke={line} stroke-width="2"/>)}
+    {[[130, 40], [60, 105], [130, 105], [200, 105], [30, 165], [90, 165], [170, 165], [230, 165]].map(([x, y], i) => <rect class="tn" x={x - 18} y={y - 14} width="36" height="28" rx="8" fill={i === 0 ? `url(#${id})` : card} stroke={i === 0 ? 'none' : line} stroke-width="2" style={`animation-delay:${[0, .4, .4, .4, .8, .8, .8, .8][i]}s`}/>)}
+  </>}
+</svg>
+<style>
+  .cap { width: 300px; max-width: 100%; }
+  .nn { transform-box: fill-box; transform-origin: center; animation: nn 2.2s ease-in-out infinite; }
+  @keyframes nn { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+  .climber { animation: climb 4s ease-in-out infinite; }
+  @keyframes climb { 0% { transform: translate(0, 0); } 20% { transform: translate(46px, -28px); } 40% { transform: translate(92px, -56px); } 60% { transform: translate(138px, -84px); } 80%, 90% { transform: translate(184px, -112px); } 100% { transform: translate(0, 0); } }
+  .spinarc { transform-origin: 130px 100px; animation: spin 6s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .gbar { transform-box: fill-box; transform-origin: left; animation: gb 3.6s ease-out infinite; }
+  @keyframes gb { 0% { transform: scaleX(0); } 45%, 85% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+  .today { animation: today 3.6s ease-in-out infinite alternate; }
+  @keyframes today { from { transform: translateX(-80px); } to { transform: translateX(80px); } }
+  .tn { transform-box: fill-box; transform-origin: center; animation: tn 2.4s ease-in-out infinite; }
+  @keyframes tn { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.12); } }
+</style>

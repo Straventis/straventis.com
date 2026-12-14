@@ -1,13 +1,11 @@
 [
-  { "slug": "capabilities", "title": "Capabilities", "group": "main", "intro": "How I help teams turn strategy into shipped products." },
-  { "slug": "artificial-intelligence-ai", "title": "Artificial Intelligence (AI)", "group": "capabilities" },
-  { "slug": "people-development", "title": "People Development", "group": "capabilities" },
-  { "slug": "operational-excellence", "title": "Operational Excellence", "group": "capabilities" },
-  { "slug": "produce-lifecycle-management-plm", "title": "Product Lifecycle Management (PLM)", "group": "capabilities" },
-  { "slug": "project-management-office-pmo", "title": "Project Management Office (PMO)", "group": "capabilities" },
-  { "slug": "organizational-management", "title": "Organizational Management", "group": "capabilities" },
-  { "slug": "how-we-operate", "title": "How We Operate", "group": "about-us" },
-  { "slug": "our-history", "title": "Our History", "group": "about-us" },
-  { "slug": "new-page", "title": "Purpose, Mission & Values", "group": "about-us" },
-  { "slug": "careers", "title": "Careers", "group": "about-us" }
+  {"slug": "people-development", "title": "People Development", "group": "capabilities"},
+  {"slug": "operational-excellence", "title": "Operational Excellence", "group": "capabilities"},
+  {"slug": "produce-lifecycle-management-plm", "title": "Product Lifecycle Management (PLM)", "group": "capabilities"},
+  {"slug": "project-management-office-pmo", "title": "Project Management Office (PMO)", "group": "capabilities"},
+  {"slug": "organizational-management", "title": "Organizational Management", "group": "capabilities"},
+  {"slug": "how-we-operate", "title": "How We Operate", "group": "about-us"},
+  {"slug": "our-history", "title": "Our History", "group": "about-us"},
+  {"slug": "new-page", "title": "Purpose, Mission & Values", "group": "about-us"},
+  {"slug": "careers", "title": "Careers", "group": "about-us"}
 ]

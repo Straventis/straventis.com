@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import CapArt from '../components/cap/CapArt.astro';
+import { capabilities } from '../data/capabilities';
+import { url } from '../lib/url';
+// Checkerboard: light, dark / dark, light / light, dark.
+const dark = (i: number) => (Math.floor(i / 2) + i) % 2 === 1;
+---
+<Base title="Capabilities" description="What I help with: AI, people development, operational excellence, product lifecycle, PMO and organizational management.">
+  <section class="band center" style="padding-bottom:3rem">
+    <div class="wrap">
+      <p class="eyebrow reveal">Capabilities</p>
+      <h1 class="display reveal">How I help<br /><span class="gradient-text">you ship.</span></h1>
+      <p class="sub reveal" style="max-width:760px;margin:1.2rem auto 0">Six ways I help teams turn strategy into shipped products.</p>
+    </div>
+  </section>
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="caps">
+        {capabilities.map((c, i) => (
+          <article class={`cap-tile reveal${dark(i) ? ' dark' : ''}`}>
+            <h2 class="title">{c.title}</h2>
+            <p>{c.summary}</p>
+            <div class="cta"><a class="pill sm" href={url(`/${c.slug}`)}>Learn more</a><a class="pill ghost sm" href={url('/book')}>Book a call</a></div>
+            <div class="cap-art"><CapArt art={c.art} dark={dark(i)} /></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="band mist center">
+    <div class="wrap" style="max-width:760px">
+      <h2 class="headline reveal">Not sure where to start?</h2>
+      <p class="sub reveal" style="margin-top:1rem">Tell me what you’re working on. I’ll help you find the one thing that moves it forward.</p>
+      <p class="reveal" style="margin-top:2rem"><a class="pill" href={url('/book')}>Book a call</a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .caps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 14px; }
+  .cap-tile { aspect-ratio: 1 / 1; max-height: 560px; background: var(--mist); border-radius: var(--r); padding: 2.8rem 2rem 1.6rem; text-align: center; display: flex; flex-direction: column; align-items: center; overflow: hidden; }
+  .cap-tile.dark { background: var(--night); color: #f5f5f7; }
+  .cap-tile p { margin-top: .6rem; font-size: 1.2rem; max-width: 360px; }
+  .cap-tile.dark p { color: #a1a1a6; }
+  .cta { display: flex; gap: 10px; justify-content: center; margin-top: 1.2rem; }
+  .pill.sm { padding: .5rem 1.1rem; font-size: .98rem; }
+  .cap-tile.dark .pill.ghost { color: #5fd4ff; box-shadow: inset 0 0 0 1px #5fd4ff; }
+  .cap-art { margin-top: auto; display: grid; place-items: center; width: 100%; }
+  @media (max-width: 640px) { .cap-tile { aspect-ratio: auto; padding: 2.4rem 1.4rem 1.4rem; } .cap-art { margin-top: 1.6rem; } }
+</style>
