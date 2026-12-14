@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import DataStack from '../components/cap/DataStack.astro';
+import DataLifecycle from '../components/cap/DataLifecycle.astro';
 import { url } from '../lib/url';
 const steps = [
   ['Build the data platform', 'Ingest, clean and govern your data in one place, with a single model of the business that every product can build on. This is the slow, unglamorous part, and it decides everything after it.'],
@@ -27,7 +27,9 @@ const help = ['AI opportunity discovery and use-case prioritization', 'Data plat
         <p class="eyebrow reveal"><a href={url('/capabilities')}>Capabilities</a> · Artificial Intelligence</p>
         <h1 class="display reveal">AI starts in<br /><span class="agrad">the kitchen.</span></h1>
         <p class="sub reveal" style="max-width:760px;margin:1.2rem auto 0">Models are recipes. The data platform is the kitchen.</p>
-        <div class="reveal aart"><DataStack /></div>
+        </div>
+      <div class="reveal aart"><DataLifecycle /></div>
+      <div class="wrap">
         <p class="reveal alede">Most AI projects stall for the same reason: teams start with the model. In my experience, from AI at the edge in automotive to data platforms for large-scale media metadata, the model is rarely the hard part. A recipe can change any night of the week, but nothing gets served if the kitchen, the staff and the supply chain aren’t strong. So I build the data platform first, engineer the features next, and scale the models last.</p>
       </div>
     </section>
@@ -88,7 +90,7 @@ const help = ['AI opportunity discovery and use-case prioritization', 'Data plat
   .agrad { background: linear-gradient(92deg, var(--ia), var(--ib)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .ahero { padding-bottom: 4rem; }
   .ahero .eyebrow a { color: var(--ink-3); }
-  .aart { margin: 3rem auto 0; display: grid; place-items: center; }
+  .aart { margin: 3rem auto 0; max-width: 1180px; padding: 0 22px; }
   .alede { max-width: 780px; margin: 3rem auto 0; font-size: 1.2rem; }
   .steps { list-style: none; padding: 0; margin: 3.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; counter-reset: s; }
   .step { background: var(--paper); border-radius: var(--r); padding: 2.4rem 2.2rem; position: relative; transition: transform .35s ease, box-shadow .35s ease; }
