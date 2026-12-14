@@ -18,14 +18,14 @@ const cols = [
 </div>
 <style>
   .board { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 3rem; }
-  .col { background: rgba(255, 253, 248, .7); border: 1.5px solid var(--ink); border-radius: 8px; padding: 1rem; min-height: 360px; }
+  .col { background: rgba(255, 255, 255, .7); border: 1.5px solid var(--ink); border-radius: 8px; padding: 1rem; min-height: 360px; }
   .col-head { display: flex; justify-content: space-between; font-size: .72rem; padding-bottom: .8rem; margin-bottom: 1rem; border-bottom: 1.5px solid var(--ink); }
   .count { background: var(--ink); color: var(--paper); padding: 0 .4rem; border-radius: 3px; }
   .sticky { font-family: var(--serif); font-size: 1.05rem; line-height: 1.3; padding: 1rem; margin-bottom: .9rem; box-shadow: 3px 4px 0 rgba(0,0,0,.15); }
-  .sticky.y { background: #ffe58a; transform: rotate(-1.2deg); }
-  .sticky.g { background: #b6ecd6; transform: rotate(1deg); }
-  .sticky.b { background: #c9dcff; transform: rotate(-.6deg); }
-  .sticky.p { background: #ffd0e0; transform: rotate(.8deg); }
+  .sticky.y { background: #e3ecff; transform: rotate(-1.2deg); }
+  .sticky.g { background: #dcf5ff; transform: rotate(1deg); }
+  .sticky.b { background: #e8e8ed; transform: rotate(-.6deg); }
+  .sticky.p { background: #ece6ff; transform: rotate(.8deg); }
   .sticky.o { background: var(--signal); color: #fff; font-weight: 600; }
   .ghost { height: 64px; border: 1.5px dashed var(--line); border-radius: 4px; }
   .mover { position: absolute; width: calc((100% - 2.4rem) / 3 - 2rem); left: 1rem; top: 9.6rem; animation: move 9s cubic-bezier(.65,0,.35,1) infinite; z-index: 2; }

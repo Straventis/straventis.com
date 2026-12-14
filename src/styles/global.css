@@ -1,10 +1,10 @@
 /* Straventis "Blueprint": a product consultancy that works like a product team.
-   Drafting paper, ink, a signal-orange marker, specs, roadmaps and sticky notes. */
+   v3.1: the Blueprint layout in the v2 palette (white, near-black, blue to violet). */
 :root {
-  --paper: #f4f1ea; --paper-2: #ebe6da; --ink: #15202e; --ink-2: #3c4757; --ink-3: #7a8391;
-  --grid: rgba(21, 32, 46, .07); --line: #d9d2c3;
-  --signal: #ff5b2e; --signal-2: #ffb020; --blue: #1d4ed8; --mint: #2bb48a;
-  --bp: #0f2a4a; --bp-line: rgba(160, 200, 255, .16);
+  --paper: #ffffff; --paper-2: #f5f5f7; --ink: #111214; --ink-2: #4a4d55; --ink-3: #86888f;
+  --grid: rgba(17, 18, 20, .045); --line: #e6e6e8;
+  --signal: #2a6df4; --signal-2: #7a5cff; --blue: #7a5cff; --mint: #5fd4ff;
+  --bp: #0b0b0d; --bp-line: rgba(255, 255, 255, .06);
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -26,22 +26,22 @@ p { margin: 0; color: var(--ink-2); }
 .mono, .tag { font-family: var(--mono); font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
 .tag { display: inline-flex; align-items: center; gap: .45rem; color: var(--ink-3); }
 .tag::before { content: ""; width: 8px; height: 8px; background: var(--signal); border-radius: 2px; }
-.mark { background: linear-gradient(transparent 58%, rgba(255, 91, 46, .35) 58%); padding: 0 .1em; }
+.mark { background: linear-gradient(transparent 58%, rgba(122, 92, 255, .22) 58%); padding: 0 .1em; }
 .section { padding: clamp(4.5rem, 10vw, 7.5rem) 0; position: relative; }
 .section.blueprint {
-  background-color: var(--bp); color: #e8f0ff;
+  background-color: var(--bp); color: #f5f5f7;
   background-image: linear-gradient(var(--bp-line) 1px, transparent 1px), linear-gradient(90deg, var(--bp-line) 1px, transparent 1px);
   background-size: 28px 28px;
 }
-.section.blueprint p { color: #b9c8e2; }
-.section.blueprint .tag { color: #8fb0dd; }
+.section.blueprint p { color: #a1a1a6; }
+.section.blueprint .tag { color: #86888f; }
 .h-xl { font-size: clamp(2.8rem, 7vw, 5.6rem); }
 .h-lg { font-size: clamp(2.1rem, 4.6vw, 3.4rem); }
 .h-md { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
 .lede { font-size: clamp(1.1rem, 1.8vw, 1.35rem); color: var(--ink-2); max-width: 640px; }
 .btn { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--mono); font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; text-decoration: none; padding: .85rem 1.25rem; border: 1.5px solid var(--ink); color: var(--ink); background: transparent; border-radius: 4px; box-shadow: 4px 4px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
 .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
-.btn.solid { background: var(--signal); border-color: var(--ink); }
+.btn.solid { background: var(--signal); border-color: var(--ink); color: #fff; }
 .reveal { transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
 .js .reveal { opacity: 0; transform: translateY(24px); }
 .js .reveal.in, .static .reveal { opacity: 1; transform: none; }
@@ -53,7 +53,7 @@ p { margin: 0; color: var(--ink-2); }
 .grid { display: grid; gap: 1.5rem; }
 .grid.two { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: center; }
 .grid.cards { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.card { background: #fffdf8; border: 1.5px solid var(--ink); border-radius: 6px; padding: 1.5rem; box-shadow: 5px 5px 0 var(--ink); }
+.card { background: #ffffff; border: 1.5px solid var(--ink); border-radius: 6px; padding: 1.5rem; box-shadow: 5px 5px 0 var(--ink); }
 .eyebrow { font-family: var(--mono); font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--signal); margin-bottom: .6rem; }
 .lead { font-size: 1.25rem; }
 .checklist { list-style: none; padding: 0; margin: 0; }

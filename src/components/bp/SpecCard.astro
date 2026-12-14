@@ -19,7 +19,7 @@ const rows = [
   <div class="note n2">Cut scope, ship v1</div>
 </div>
 <style>
-  .spec { position: relative; background: #fffdf8; border: 1.5px solid var(--ink); border-radius: 8px; box-shadow: 10px 10px 0 var(--ink); max-width: 520px; margin-left: auto; }
+  .spec { position: relative; background: #ffffff; border: 1.5px solid var(--ink); border-radius: 8px; box-shadow: 10px 10px 0 var(--ink); max-width: 520px; margin-left: auto; }
   .spec-head { display: flex; justify-content: space-between; gap: .8rem; padding: .8rem 1rem; border-bottom: 1.5px solid var(--ink); font-size: .7rem; color: var(--ink-3); align-items: center; }
   .stamp { color: var(--mint); border: 1.5px solid var(--mint); padding: .15rem .45rem; border-radius: 3px; transform: rotate(-4deg); opacity: 0; animation: stamp 7s infinite; }
   @keyframes stamp { 0%, 62% { opacity: 0; transform: rotate(-4deg) scale(1.6); } 68%, 94% { opacity: 1; transform: rotate(-4deg) scale(1); } 100% { opacity: 0; } }
@@ -34,8 +34,8 @@ const rows = [
   .bar i { display: block; height: 100%; background: repeating-linear-gradient(45deg, var(--signal) 0 8px, var(--signal-2) 8px 16px); width: 0; animation: fill 7s ease-in-out infinite; }
   @keyframes fill { 0% { width: 4%; } 62%, 94% { width: 100%; } 100% { width: 100%; } }
   .note { position: absolute; font-size: .85rem; font-family: var(--serif); padding: .7rem .8rem; width: 150px; box-shadow: 3px 4px 0 rgba(0,0,0,.18); }
-  .n1 { background: #ffe58a; left: -90px; bottom: -78px; transform: rotate(-5deg); animation: bob 5s ease-in-out infinite; }
-  .n2 { background: #b6ecd6; right: -26px; top: -40px; transform: rotate(4deg); animation: bob 6s ease-in-out infinite reverse; }
+  .n1 { background: #e3ecff; left: -90px; bottom: -78px; transform: rotate(-5deg); animation: bob 5s ease-in-out infinite; }
+  .n2 { background: #dcf5ff; right: -26px; top: -40px; transform: rotate(4deg); animation: bob 6s ease-in-out infinite reverse; }
   @keyframes bob { 50% { translate: 0 -8px; } }
   @media (max-width: 700px) { .note { display: none; } .spec { margin: 0 auto; } .v { white-space: normal; width: auto; border: 0; animation: none; } }
 </style>
