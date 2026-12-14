@@ -22,7 +22,7 @@ const others = products.filter((x) => x.slug !== p.slug);
     <section class="band mist">
       <div class="wrap">
         <p class="eyebrow center reveal">The problem</p>
-        <h2 class="headline center reveal">Why we built it.</h2>
+        <h2 class="headline center reveal">Why I built it.</h2>
         <div class="needs">
           {p.problems.map(([h, d], i) => <article class="need reveal"><span class="num">0{i + 1}</span><h3>{h}</h3><p>{d}</p></article>)}
         </div>
@@ -51,7 +51,7 @@ const others = products.filter((x) => x.slug !== p.slug);
 
     <section class="band mist">
       <div class="wrap">
-        <p class="eyebrow center reveal">What we believe</p>
+        <p class="eyebrow center reveal">What I believe</p>
         <h2 class="headline center reveal">The principles behind it.</h2>
         <div class="dels">
           {p.principles.map(([h, d]) => <article class="del reveal"><span class="dot"></span><h3>{h}</h3><p>{d}</p></article>)}
@@ -62,7 +62,7 @@ const others = products.filter((x) => x.slug !== p.slug);
     <section class="band center">
       <div class="wrap" style="max-width:760px">
         <h2 class="headline reveal">See {p.name} for yourself.</h2>
-        <p class="sub reveal" style="margin-top:1rem">Try it, or talk to us about building something like it for your team.</p>
+        <p class="sub reveal" style="margin-top:1rem">Try it, or talk to me about building something like it for your team.</p>
         <p class="reveal ctas" style="margin-top:2rem"><a class="pill ppill" href={p.href}>Visit {p.name}</a><a class="pill ghost" href={url('/book')}>Book a call</a></p>
         <div class="links reveal" style="margin-top:3rem">{others.map((o) => <a href={url(`/products/${o.slug}`)}>{o.name}</a>)}<a href={url('/industries')}>Industries</a></div>
       </div>

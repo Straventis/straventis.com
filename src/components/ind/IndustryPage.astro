@@ -30,7 +30,7 @@ const others = industries.filter((i) => i.slug !== ind.slug);
 
     <section class="band night">
       <div class="wrap">
-        <p class="eyebrow center reveal" style="color:#86888f">How we add value</p>
+        <p class="eyebrow center reveal" style="color:#86888f">How I add value</p>
         <h2 class="headline center reveal">Where Straventis <span class="igrad">makes the difference.</span></h2>
         <div class="values">
           {ind.value.map(([h, p]) => <article class="val reveal"><h3>{h}</h3><p>{p}</p></article>)}
@@ -41,7 +41,7 @@ const others = industries.filter((i) => i.slug !== ind.slug);
     <section class="band">
       <div class="wrap split">
         <div class="reveal">
-          <p class="eyebrow">What we do</p>
+          <p class="eyebrow">What I do</p>
           <h2 class="headline">Hands-on, <span class="igrad">end to end.</span></h2>
         </div>
         <ul class="svc reveal">{ind.services.map((s) => <li>{s}</li>)}</ul>
@@ -61,7 +61,7 @@ const others = industries.filter((i) => i.slug !== ind.slug);
     <section class="band center">
       <div class="wrap" style="max-width:760px">
         <h2 class="headline reveal">Building in {ind.title.toLowerCase()}?</h2>
-        <p class="sub reveal" style="margin-top:1rem">Tell us what you’re working on. We’ll help you scope it, ship it and scale it.</p>
+        <p class="sub reveal" style="margin-top:1rem">Tell me what you’re working on. I’ll help you scope it, ship it and scale it.</p>
         <p class="reveal" style="margin-top:2rem"><a class="pill ipill" href={url('/book')}>Book a call</a></p>
         <div class="links reveal" style="margin-top:3rem">{others.map((o) => <a href={url(`/${o.slug}`)}>{o.title}</a>)}</div>
       </div>

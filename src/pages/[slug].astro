@@ -22,7 +22,7 @@ const children = pages.filter((p) => p.group === Astro.params.slug);
           {children.map((c) => <a class="card" href={url(`/${c.slug}`)} style="text-decoration:none"><h4>{c.title}</h4><p>Coming soon</p></a>)}
         </div>
       ) : (
-        <p>This page is coming soon. In the meantime, we’d be glad to talk.</p>
+        <p>This page is coming soon. In the meantime, I’d be glad to talk.</p>
       )}
     </div>
   </section>
