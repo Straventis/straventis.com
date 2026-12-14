@@ -33,7 +33,6 @@ const fullTitle = title === 'Home' ? 'Straventis Advisory Group | Where Strategy
         </a>
         <nav aria-label="Main">
           {nav.map((n) => <a href={url(n.href)}>{n.label}</a>)}
-          <a href={url('/why-us')}>Why Us</a>
         </nav>
         <a class="gnav-cta" href={url('/book')}>Book a call</a>
       </div>
@@ -44,7 +43,7 @@ const fullTitle = title === 'Home' ? 'Straventis Advisory Group | Where Strategy
       <div class="wrap">
         <div class="gfoot-cols">
           <div><h4>Explore</h4><a href={url('/products')}>Products</a><a href={url('/industries')}>Industries</a><a href={url('/capabilities')}>Capabilities</a><a href={url('/case-studies')}>Case Studies</a></div>
-          <div><h4>Company</h4><a href={url('/about')}>About</a><a href={url('/about-us')}>Leadership</a><a href={url('/why-us')}>Why Us</a><a href={url('/our-governance')}>Governance</a><a href={url('/careers')}>Careers</a></div>
+          <div><h4>Company</h4><a href={url('/about-us')}>About Us</a><a href={url('/our-governance')}>Governance</a><a href={url('/careers')}>Careers</a></div>
           <div><h4>Products</h4><a href="https://aurix.straventis.com">AURI-X</a><a href="https://contentiq.straventis.com">ContentIQ</a><a href="https://blog.straventis.com">Blog</a></div>
           <div><h4>Contact</h4><a href={`mailto:${contact.email}`}>{contact.email}</a><a href={`tel:${contact.phoneHref}`}>{contact.phone}</a><span>{contact.address}</span></div>
         </div>

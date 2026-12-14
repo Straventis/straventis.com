@@ -6,3 +6,6 @@
 /team-profile/webmaster-website-amp-digital-platform-lead /team-profile  301
 /team-profile/tag/*                                       /team-profile  301
 /supply-chain                                             /industries    301
+/why-us                                                   /about-us      301
+/about                                                    /about-us      301
+/leadership-team                                          /about-us      301

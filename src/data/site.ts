@@ -9,7 +9,6 @@ export const images = {
   homeSecondary: sq('7d299d85-1a0c-4309-93d9-24cd35deaf25/ChatGPT_Generated_Homepage.png'),
   governanceBg: sq('7ddf3921-2f08-433a-90d1-f13fb565750c/OurGovernancebackground.png'),
   governanceFramework: sq('9776f0d7-bc69-4cb4-b700-721ce7cea353/Governance+Framework.png'),
-  leadershipGrowth: url('/images/leadership-growth.webp'),
   santhosh: url('/images/santhosh.webp'),
   caleb: url('/images/caleb.webp'),
 };
