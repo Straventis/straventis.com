@@ -20,7 +20,8 @@ const fullTitle = title === 'Home' ? 'Straventis Advisory Group | Where Strategy
     <meta name="description" content={description} />
     {sandbox && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#ffffff" />
-    <script is:inline>document.documentElement.classList.add(location.search.includes('static') ? 'static' : 'js');</script>
+    <script is:inline src={url('/site.js')}></script>
+    <link rel="canonical" href={new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site)} />
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -50,10 +51,6 @@ const fullTitle = title === 'Home' ? 'Straventis Advisory Group | Where Strategy
         <div class="gfoot-legal"><span>Copyright © {new Date().getFullYear()} Straventis Advisory Group. All rights reserved.</span><a href={url('/privacy-policy')}>Privacy Policy</a></div>
       </div>
     </footer>
-    <script>
-      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-    </script>
     <style>
       .gnav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.78); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,.06); }
       .gnav-in { height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
