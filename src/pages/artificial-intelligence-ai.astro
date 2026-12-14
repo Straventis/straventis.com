@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import DataStack from '../components/cap/DataStack.astro';
+import { url } from '../lib/url';
+const steps = [
+  ['Build the data platform', 'Ingest, clean and govern your data in one place, with a single model of the business that every product can build on. This is the slow, unglamorous part, and it decides everything after it.'],
+  ['Engineer the features', 'Turn trusted data into the signals a model can learn from. Good features carry most of the value; the model choice matters far less than people think.'],
+  ['Scale the models', 'Only now do models pay off. Start small, measure against a baseline, and scale what earns its keep. Swapping or retraining a model is cheap when the platform underneath is solid.'],
+];
+const medallion = [
+  ['Bronze', 'Raw, as it landed', 'Every source lands untouched, with where it came from and when tagged at ingest, so lineage is never a guess.', '#c2410c', '#f59e0b'],
+  ['Silver', 'Clean and safe', 'Validated, de-duplicated and joined. Privacy is handled before storage: each sensitive field is anonymized, removed or passed through on purpose.', '#64748b', '#94a3b8'],
+  ['Gold', 'One source of truth', 'Curated, business-ready data on one canonical model. Role-based access decides who sees what, and partners only ever see curated data.', '#ca8a04', '#eab308'],
+];
+const principles = [
+  ['Platform, not custom', 'One canonical data model that many products build on. Configure, don’t customize.'],
+  ['Governed by design', 'Lineage, privacy and access are built in from the first pipeline, not bolted on before an audit.'],
+  ['Trade-offs on purpose', 'Fast, cheap experiments first. Pay for real-time only where it matters, run batch where it’s fine, and pick tools by workload.'],
+  ['Secure and accountable', 'Built with frameworks like the NIST AI Risk Management Framework and ISO/IEC 27001 in mind from day one.'],
+];
+const help = ['AI opportunity discovery and use-case prioritization', 'Data platform strategy and roadmap', 'Medallion architecture and data governance', 'Feature engineering and evaluation plans', 'Build-vs-buy and tooling decisions by workload', 'Responsible AI guardrails and risk reviews'];
+---
+<Base title="Artificial Intelligence" description="My take on AI product development: build the data platform first, engineer your features, then scale the models.">
+  <div class="ai">
+    <section class="band center ahero">
+      <div class="wrap">
+        <p class="eyebrow reveal"><a href={url('/capabilities')}>Capabilities</a> · Artificial Intelligence</p>
+        <h1 class="display reveal">AI starts in<br /><span class="agrad">the kitchen.</span></h1>
+        <p class="sub reveal" style="max-width:760px;margin:1.2rem auto 0">Models are recipes. The data platform is the kitchen.</p>
+        <div class="reveal aart"><DataStack /></div>
+        <p class="reveal alede">Most AI projects stall for the same reason: teams start with the model. In my experience, from AI at the edge in automotive to data platforms for large-scale media metadata, the model is rarely the hard part. A recipe can change any night of the week, but nothing gets served if the kitchen, the staff and the supply chain aren’t strong. So I build the data platform first, engineer the features next, and scale the models last.</p>
+      </div>
+    </section>
+
+    <section class="band mist">
+      <div class="wrap">
+        <p class="eyebrow center reveal">The order matters</p>
+        <h2 class="headline center reveal">Platform. Features. <span class="agrad">Models.</span></h2>
+        <ol class="steps">
+          {steps.map(([h, p], i) => <li class="step reveal"><span class="sn">0{i + 1}</span><h3>{h}</h3><p>{p}</p></li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <p class="eyebrow center reveal">Governed data by design</p>
+        <h2 class="headline center reveal">From raw to <span class="agrad">ready.</span></h2>
+        <p class="sub center reveal" style="max-width:760px;margin:1.2rem auto 0">A medallion pipeline moves data from what landed to what you can trust, one layer at a time.</p>
+        <div class="medal">
+          {medallion.map(([n, t, p, a, b]) => <article class="med reveal" style={`--ma:${a};--mb:${b}`}><span class="mtag">{n}</span><h3>{t}</h3><p>{p}</p></article>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="band night">
+      <div class="wrap">
+        <p class="eyebrow center reveal" style="color:#86888f">How I work</p>
+        <h2 class="headline center reveal">Principles I <span class="agrad">don’t skip.</span></h2>
+        <div class="prin">
+          {principles.map(([h, p]) => <article class="pr reveal"><h3>{h}</h3><p>{p}</p></article>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap split">
+        <div class="reveal">
+          <p class="eyebrow">Where I help</p>
+          <h2 class="headline">From idea to <span class="agrad">production.</span></h2>
+        </div>
+        <ul class="svc reveal">{help.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="band mist center">
+      <div class="wrap" style="max-width:760px">
+        <h2 class="headline reveal">Thinking about AI?</h2>
+        <p class="sub reveal" style="margin-top:1rem">Start with the kitchen. I’ll help you find what your data can support today and what to build first.</p>
+        <p class="reveal ctas" style="margin-top:2rem"><a class="pill apill" href={url('/book')}>Book a call</a><a class="pill ghost" href={url('/case-studies/wiretrust')}>See it in a case study</a></p>
+        <div class="links reveal" style="margin-top:3rem"><a href={url('/capabilities')}>All capabilities</a></div>
+      </div>
+    </section>
+  </div>
+</Base>
+<style>
+  .ai { --ia: #7c3aed; --ib: #06b6d4; }
+  .agrad { background: linear-gradient(92deg, var(--ia), var(--ib)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ahero { padding-bottom: 4rem; }
+  .ahero .eyebrow a { color: var(--ink-3); }
+  .aart { margin: 3rem auto 0; display: grid; place-items: center; }
+  .alede { max-width: 780px; margin: 3rem auto 0; font-size: 1.2rem; }
+  .steps { list-style: none; padding: 0; margin: 3.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; counter-reset: s; }
+  .step { background: var(--paper); border-radius: var(--r); padding: 2.4rem 2.2rem; position: relative; transition: transform .35s ease, box-shadow .35s ease; }
+  .step:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(17,18,20,.08); }
+  .sn { font-weight: 700; font-size: 2.6rem; letter-spacing: -0.04em; background: linear-gradient(92deg, var(--ia), var(--ib)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .step h3 { font-size: 1.5rem; margin: .6rem 0 .7rem; }
+  .step p, .med p { font-size: 1.08rem; }
+  .medal { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 3.5rem; }
+  .med { background: var(--mist); border-radius: var(--r); padding: 2.4rem 2.2rem; border-top: 4px solid var(--mb); transition: transform .35s ease; }
+  .med:hover { transform: translateY(-4px); }
+  .mtag { display: inline-block; background: linear-gradient(92deg, var(--ma), var(--mb)); color: #fff; font-weight: 700; font-size: .95rem; padding: .3rem .9rem; border-radius: 999px; }
+  .med h3 { font-size: 1.5rem; margin: 1rem 0 .7rem; }
+  .prin { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 3.5rem; }
+  .pr { background: var(--night-2); border-radius: var(--r); padding: 2.4rem 2.2rem; border-top: 3px solid var(--ib); }
+  .pr h3 { font-size: 1.4rem; color: #f5f5f7; margin-bottom: .7rem; }
+  .pr p { color: #a1a1a6; font-size: 1.05rem; }
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem; align-items: start; }
+  .svc { list-style: none; margin: 0; padding: 0; }
+  .svc li { font-size: 1.2rem; font-weight: 500; padding: 1.1rem 0; border-bottom: 1px solid var(--line); display: flex; gap: .9rem; align-items: center; }
+  .svc li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--ia), var(--ib)); }
+  .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .apill { background: linear-gradient(92deg, var(--ia), var(--ib)); }
+  .apill:hover { filter: brightness(.95); background: linear-gradient(92deg, var(--ia), var(--ib)); }
+</style>
