@@ -4,7 +4,7 @@ const tx = [[58, 100], [150, 100], [242, 100]];
 const meters = tx.flatMap(([x], t) => [-25, 0, 25].map((d, j) => [x + d, 170, t * 3 + j]));
 const low = new Set([4, 7]);
 ---
-<svg class="topo" viewBox="0 0 300 210" aria-hidden="true">
+<figure class="topo-fig"><svg class="topo" viewBox="0 0 300 190" aria-hidden="true">
   <defs><linearGradient id="g-wt" x1="0" x2="1"><stop offset="0" stop-color="#2a6df4"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs>
   {tx.map(([x, y]) => <line x1="150" y1="34" x2={x} y2={y} stroke="#d2d2d7" stroke-width="2"/>)}
   {meters.map(([x, y, i]) => <line x1={tx[Math.floor(i / 3)][0]} y1="100" x2={x} y2={y} stroke="#d2d2d7" stroke-width="2"/>)}
@@ -13,10 +13,11 @@ const low = new Set([4, 7]);
   <path d="M146 22 L140 36 L150 36 L144 48 L160 30 L150 30 L156 22 Z" fill="#fff"/>
   {tx.map(([x, y]) => <rect x={x - 15} y={y - 15} width="30" height="30" rx="8" fill="#fff" stroke="#111214" stroke-width="2"/>)}
   {meters.map(([x, y, i]) => <circle class="m" cx={x} cy={y} r="9" fill="#fff" stroke={low.has(i) ? '#ff9f43' : '#2a6df4'} stroke-width="2.5" style={`animation-delay:${i * 0.28}s`}/>)}
-  <text x="150" y="204" text-anchor="middle" font-size="11" fill="#86888f" font-family="inherit">feeder → transformer → meter, each link scored</text>
-</svg>
+</svg><figcaption>feeder → transformer → meter, each link scored</figcaption></figure>
 <style>
-  .topo { width: 340px; }
+  .topo-fig { margin: 0; text-align: center; }
+  .topo { width: 340px; margin: 0 auto; }
+  .topo-fig figcaption { margin-top: .6rem; font-size: 1.1rem; color: var(--ink-3); }
   .score { stroke-dasharray: 1; stroke-dashoffset: 1; animation: score 5s ease-in-out infinite; }
   .m { transform-box: fill-box; transform-origin: center; animation: ping 5s ease-in-out infinite; }
   @keyframes score { 0% { stroke-dashoffset: 1; } 20%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
