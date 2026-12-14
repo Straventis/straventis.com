@@ -20,20 +20,20 @@ const rows = [
 </div>
 <style>
   .spec { position: relative; background: #ffffff; border: 1.5px solid var(--ink); border-radius: 8px; box-shadow: 10px 10px 0 var(--ink); max-width: 520px; margin-left: auto; }
-  .spec-head { display: flex; justify-content: space-between; gap: .8rem; padding: .8rem 1rem; border-bottom: 1.5px solid var(--ink); font-size: .7rem; color: var(--ink-3); align-items: center; }
+  .spec-head { display: flex; justify-content: space-between; gap: .8rem; padding: .8rem 1rem; border-bottom: 1.5px solid var(--ink); font-size: .82rem; color: var(--ink-3); align-items: center; }
   .stamp { color: var(--mint); border: 1.5px solid var(--mint); padding: .15rem .45rem; border-radius: 3px; transform: rotate(-4deg); opacity: 0; animation: stamp 7s infinite; }
   @keyframes stamp { 0%, 62% { opacity: 0; transform: rotate(-4deg) scale(1.6); } 68%, 94% { opacity: 1; transform: rotate(-4deg) scale(1); } 100% { opacity: 0; } }
   .spec-body { padding: 1.2rem 1rem 1.4rem; }
   .row { display: grid; grid-template-columns: 92px 1fr; gap: .8rem; padding: .7rem 0; border-bottom: 1px dashed var(--line); align-items: baseline; }
-  .k { font-size: .68rem; color: var(--signal); }
+  .k { font-size: .82rem; color: var(--signal); }
   .v { font-family: var(--serif); font-size: 1.08rem; white-space: nowrap; overflow: hidden; width: 0; border-right: 2px solid var(--ink); animation: type 7s steps(var(--n)) infinite; animation-delay: var(--d); }
   @keyframes type { 0% { width: 0; border-color: var(--ink); } 12%, 85% { width: calc(var(--n) * 1ch); border-color: transparent; } 100% { width: calc(var(--n) * 1ch); border-color: transparent; } }
   .progress { display: grid; grid-template-columns: 92px 1fr; gap: .8rem; align-items: center; margin-top: 1rem; }
-  .progress .mono { font-size: .68rem; color: var(--ink-3); }
+  .progress .mono { font-size: .82rem; color: var(--ink-3); }
   .bar { height: 10px; border: 1.5px solid var(--ink); border-radius: 99px; overflow: hidden; }
   .bar i { display: block; height: 100%; background: repeating-linear-gradient(45deg, var(--signal) 0 8px, var(--signal-2) 8px 16px); width: 0; animation: fill 7s ease-in-out infinite; }
   @keyframes fill { 0% { width: 4%; } 62%, 94% { width: 100%; } 100% { width: 100%; } }
-  .note { position: absolute; font-size: .85rem; font-family: var(--serif); padding: .7rem .8rem; width: 150px; box-shadow: 3px 4px 0 rgba(0,0,0,.18); }
+  .note { position: absolute; font-size: .94rem; font-family: var(--serif); padding: .7rem .8rem; width: 150px; box-shadow: 3px 4px 0 rgba(0,0,0,.18); }
   .n1 { background: #e3ecff; left: -90px; bottom: -78px; transform: rotate(-5deg); animation: bob 5s ease-in-out infinite; }
   .n2 { background: #dcf5ff; right: -26px; top: -40px; transform: rotate(4deg); animation: bob 6s ease-in-out infinite reverse; }
   @keyframes bob { 50% { translate: 0 -8px; } }
