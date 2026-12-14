@@ -12,8 +12,8 @@ export const images = {
   santhosh: url('/images/santhosh.webp'),
 };
 
-// Founder's LinkedIn profile URL. Empty until the person confirms it; the icon only shows once set.
-export const linkedin = '';
+// Founder's LinkedIn profile URL (confirmed by Santhosh, Dec 14 2026).
+export const linkedin = 'https://www.linkedin.com/in/s-thiru';
 
 export const contact = {
   email: 'info@straventis.com',
