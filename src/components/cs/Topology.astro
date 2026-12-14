@@ -13,7 +13,7 @@ const low = new Set([4, 7]);
   <path d="M146 22 L140 36 L150 36 L144 48 L160 30 L150 30 L156 22 Z" fill="#fff"/>
   {tx.map(([x, y]) => <rect x={x - 15} y={y - 15} width="30" height="30" rx="8" fill="#fff" stroke="#111214" stroke-width="2"/>)}
   {meters.map(([x, y, i]) => <circle class="m" cx={x} cy={y} r="9" fill="#fff" stroke={low.has(i) ? '#ff9f43' : '#2a6df4'} stroke-width="2.5" style={`animation-delay:${i * 0.28}s`}/>)}
-</svg><figcaption>feeder → transformer → meter, each link scored</figcaption></figure>
+</svg><figcaption>power line → neighborhood transformer → home meter, every connection scored</figcaption></figure>
 <style>
   .topo-fig { margin: 0; text-align: center; }
   .topo { width: 340px; margin: 0 auto; }
