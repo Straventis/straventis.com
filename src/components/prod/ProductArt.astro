@@ -1,0 +1,6 @@
+---
+import Orbit from './Orbit.astro'; import Signal from './Signal.astro';
+const { art, a, b } = Astro.props;
+---
+{art === 'orbit' && <Orbit a={a} b={b} />}
+{art === 'signal' && <Signal a={a} b={b} />}
