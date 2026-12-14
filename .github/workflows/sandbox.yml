@@ -1,11 +1,12 @@
 name: Sandbox preview (GitHub Pages)
 
-# One GitHub Pages site holds three previews:
+# One GitHub Pages site holds four previews:
 #   /straventis.com/      <- the `sandbox` branch (current content build)
 #   /straventis.com/v2/   <- the `redesign` branch (new minimalist design)
 #   /straventis.com/v3/   <- the `blueprint` branch (product-consulting design)
+#   /straventis.com/v3.1/ <- the `blueprint-v31` branch (v3 layout, v2 colors)
 # A push to either branch rebuilds both, so neither preview overwrites the other.
-# Pushes to `redesign` or `blueprint` don't deploy on their own (the Pages environment only
+# Pushes to `redesign`, `blueprint` or `blueprint-v31` don't deploy on their own (the Pages environment only
 # accepts `sandbox`); run this workflow on `sandbox` to refresh all previews.
 on:
   push:
@@ -31,6 +32,8 @@ jobs:
         with: { ref: redesign, path: redesign }
       - uses: actions/checkout@v4
         with: { ref: blueprint, path: blueprint }
+      - uses: actions/checkout@v4
+        with: { ref: blueprint-v31, path: blueprint-v31 }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Build sandbox
@@ -45,6 +48,10 @@ jobs:
         working-directory: blueprint
         run: npm ci && npm run build
         env: { SANDBOX: '1', BASE_PATH: /straventis.com/v3 }
+      - name: Build blueprint v3.1
+        working-directory: blueprint-v31
+        run: npm ci && npm run build
+        env: { SANDBOX: '1', BASE_PATH: /straventis.com/v3.1 }
       - name: Combine
         run: |
           mkdir site
@@ -53,6 +60,8 @@ jobs:
           cp -r redesign/dist/. site/v2/
           mkdir -p site/v3
           cp -r blueprint/dist/. site/v3/
+          mkdir -p site/v3.1
+          cp -r blueprint-v31/dist/. site/v3.1/
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
   deploy:
