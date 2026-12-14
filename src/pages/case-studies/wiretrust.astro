@@ -1,0 +1,186 @@
+---
+import Base from '../../layouts/Base.astro';
+import Topology from '../../components/cs/Topology.astro';
+import { url } from '../../lib/url';
+const stats = [
+  ['43%', 'name load growth their top grid stressor'],
+  ['36%', 'name rising customer expectations next'],
+  ['53%', 'say technical integration is the top barrier to using data'],
+  ['44%', 'cite data quality as a barrier'],
+  ['41%', 'say smart meter data is fully embedded in daily work'],
+];
+const kitchen = [
+  ['The kitchen', 'The data platform', 'Ingestion, storage, a graph of every asset and connection, open APIs. Built once, used by every product after it.'],
+  ['The staff', 'People and governance', 'Clear owners, roles and access rules, data lineage and model monitoring, so everyone trusts what comes out.'],
+  ['The supply chain', 'Clean, steady data', 'Usage, voltage, outage and GIS records arriving on time, checked, gap-filled and scored before anyone cooks with them.'],
+];
+const steps = [
+  ['01', 'Build the foundation', 'Stand up the data platform first: ingest usage, voltage and outage events alongside GIS and customer records, model them as a connected graph, and expose them through standard (IEC CIM) APIs. Governance, roles, lineage and privacy rules go in on day one, not after the audit.'],
+  ['02', 'Engineer your data', 'Turn raw signals into features you can trust. Infer each meter’s transformer and phase from voltage patterns, flag drifting or faulty meters, fill short gaps and flag long ones, and give every link a confidence score with its lineage.'],
+  ['03', 'Then scale the recipes', 'With a trusted model underneath, products become recipes on top: exception lists for field crews, transformer loading views for planners, EV and solar detection, and governed data sharing with partners and regulators.'],
+];
+const reg = [
+  ['Regulatory mandates', 'Regulators increasingly want proof that utility AI is governed and that costs are prudent. Every score carries an audit trail, and the business case is built for rate-case cost recovery.'],
+  ['Security and privacy', 'Role-based access, consent rules and PII handling are part of the platform, so meter data can be shared with aggregators, cities or regulators without losing control of it.'],
+  ['Clean data', 'Confidence scores and lineage on every link mean planners, outage teams and AI models all learn from the same corrected topology, not from stale records.'],
+];
+const roadmap = [
+  ['0–90 days', 'First bet', '2 pilot utilities, 1 region each. A confidence score for every meter and an exception list of likely mis-maps, pushed into the utility’s GIS.'],
+  ['3–6 months', 'Integrate', 'Connectors to outage and GIS systems, so outage notices use the corrected model. A transformer loading view for planners.'],
+  ['6–12 months', 'Scale', 'EV and solar detection in the connection graph. A governed sharing API with roles, consent and audit. General availability.'],
+];
+const tiers = [
+  ['Core', 'Confidence-scored connectivity model and exception list', 'Per meter, per year', 'Fewer field checks and truck rolls, faster restoration'],
+  ['Integrate', 'Standard APIs and connectors into GIS, outage and ADMS', 'Add-on per meter, per year', 'Removes the #1 barrier, integration, and saves IT effort'],
+  ['Share', 'Governed data sharing with aggregators, cities and regulators', 'Usage-based, per data consumer', 'New programs and audit-ready AI'],
+];
+---
+<Base title="WireTrust case study" description="A product pitch for a utility client: build the data platform first, engineer trusted data, then scale the products.">
+  <section class="band center" style="padding-bottom:3rem">
+    <div class="wrap">
+      <p class="eyebrow reveal"><a href={url('/case-studies')} style="color:var(--ink-3)">Case Studies</a> · Product pitch</p>
+      <h1 class="display reveal"><span class="gradient-text">WireTrust.</span></h1>
+      <p class="sub reveal" style="max-width:760px;margin:1.2rem auto 0">One trusted view of who’s connected to what.</p>
+      <div class="reveal" style="margin-top:3rem;display:grid;place-items:center"><Topology /></div>
+      <p class="disclaimer reveal">This case study is based on a proposal Straventis prepared for a potential client. WireTrust is a reference name used for this proposal only. It is not associated with any existing product or company that may share the name.</p>
+    </div>
+  </section>
+
+  <section class="band night center">
+    <div class="wrap" style="max-width:900px">
+      <p class="eyebrow reveal" style="color:#86888f">The brief</p>
+      <h2 class="headline reveal">Two words. No spec. <span class="gradient-text">“Amaze me.”</span></h2>
+      <p class="sub reveal" style="margin-top:1.4rem;color:#a1a1a6">No rubric and no requirements document. The recipe isn’t the hard part. Knowing what the customer needs before they ask is.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow center reveal">The customer problem</p>
+      <h2 class="headline center reveal">Three pressures. One breaking point.</h2>
+      <div class="stats">
+        {stats.map(([n, t]) => <div class="stat reveal"><p class="stat-n gradient-text">{n}</p><p>{t}</p></div>)}
+      </div>
+      <p class="root reveal"><b>The root cause:</b> utilities don’t have a trusted map of which meter sits on which transformer, phase and feeder. Planners size transformers for EVs and solar on it, outage teams notify customers from it, and AI models learn from it. When the map is wrong, everything built on it is wrong too.</p>
+      <p class="src reveal">Source: Itron, “2026 Resourcefulness Report” press release (October 19, 2026), a public survey of 700 electric utility executives.</p>
+    </div>
+  </section>
+
+  <section class="band mist">
+    <div class="wrap">
+      <p class="eyebrow center reveal">Our point of view</p>
+      <h2 class="headline center reveal">Products are recipes.<br /><span class="gradient-text">The data platform is the kitchen.</span></h2>
+      <p class="sub center reveal" style="max-width:820px;margin:1.4rem auto 0">You can change a recipe any night of the week. You can’t serve anything if the kitchen, the staff and the supply chain aren’t strong. So we build those first, and let the recipes adapt later.</p>
+      <div class="kitchen">
+        {kitchen.map(([k, h, p]) => <article class="kcard reveal"><p class="k-tag">{k}</p><h3>{h}</h3><p>{p}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow center reveal">The approach</p>
+      <h2 class="headline center reveal">Foundation. Features. Then scale.</h2>
+      <div class="steps">
+        {steps.map(([n, h, p]) => <article class="step reveal"><span class="step-n">{n}</span><h3>{h}</h3><p>{p}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band night">
+    <div class="wrap">
+      <p class="eyebrow center reveal" style="color:#86888f">Built in, not bolted on</p>
+      <h2 class="headline center reveal">Regulation, security and <span class="gradient-text">clean data.</span></h2>
+      <div class="regs">
+        {reg.map(([h, p]) => <article class="reg reveal"><h3>{h}</h3><p>{p}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="eyebrow">The product</p>
+        <h2 class="headline">A trusted map, <span class="gradient-text">scored daily.</span></h2>
+        <p style="margin-top:1.2rem;font-size:1.15rem">A continuously updated, confidence-scored model of meter → premise → transformer → phase → feeder, with EVs, solar and batteries linked as they appear. Others clean GIS records once. WireTrust keeps them true every day, using devices already in the field.</p>
+      </div>
+      <div class="people reveal">
+        <div><p class="p-role">Customer</p><p>The utility. Needs one grid model everyone trusts.</p></div>
+        <div><p class="p-role">Users</p><p>Planners, outage operations and GIS teams. Need it inside the tools they already use.</p></div>
+        <div><p class="p-role">Economic buyer</p><p>VP of grid modernization, with the CIO. Wants fewer truck rolls and a cost the regulator will approve.</p></div>
+        <div><p class="p-role">Influencer</p><p>The state regulator. Wants an audit trail and a cost recovery case.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band mist">
+    <div class="wrap">
+      <p class="eyebrow center reveal">Roadmap</p>
+      <h2 class="headline center reveal">A 90-day first bet.</h2>
+      <div class="road">
+        {roadmap.map(([w, h, p]) => <article class="rcard reveal"><p class="r-when">{w}</p><h3>{h}</h3><p>{p}</p></article>)}
+      </div>
+      <p class="team reveal"><b>Team of 6:</b> a product manager, an engineering lead, 2 data and platform engineers, a data scientist and a power-systems expert, growing to about 10 after the day-90 gate.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow center reveal">Commercial model</p>
+      <h2 class="headline center reveal">Sold as SaaS. Priced on avoided cost.</h2>
+      <div class="tiers">
+        {tiers.map(([t, w, h, v]) => <article class="tier reveal"><h3>{t}</h3><p>{w}</p><p class="t-price">{h}</p><p class="t-val">{v}</p></article>)}
+      </div>
+      <p class="src reveal" style="text-align:center">The utility pays as a subscription it can recover through rates. Users never see an invoice. Pricing, team size and timelines were assumptions to validate with buyers.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="ticket reveal">
+        <div class="t-main">
+          <p class="eyebrow" style="color:var(--brand)">The ask · Decision gate at day 90</p>
+          <h2 class="headline">2 utilities. 6 people. <span class="gradient-text">90 days.</span></h2>
+          <p class="sub" style="margin-top:1rem">Go if field crews confirm the mis-maps, planners use it weekly, and at least one pilot agrees to paid terms.</p>
+        </div>
+        <div class="t-side">
+          <p style="font-weight:600;color:var(--ink)">Have a product with no spec?</p>
+          <a class="pill" href={url('/book')}>Book a call</a>
+          <a class="pill ghost" href={url('/case-studies')}>All case studies</a>
+        </div>
+      </div>
+      <p class="disclaimer" style="margin-top:2.5rem">This case study is based on a proposal Straventis prepared for a potential client. WireTrust is a reference name used for this proposal only. It is not associated with any existing product or company that may share the name. Market figures are from the public press release cited above.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .disclaimer { max-width: 760px; margin: 2.5rem auto 0; font-size: .95rem; color: var(--ink-3); text-align: center; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 3.5rem; }
+  .stat { background: var(--mist); border-radius: var(--r); padding: 2rem 1.6rem; }
+  .stat-n { font-size: 3rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-bottom: .7rem; }
+  .root { max-width: 860px; margin: 3rem auto 0; font-size: 1.2rem; text-align: center; }
+  .root b { color: var(--ink); }
+  .src { margin-top: 1.4rem; font-size: .95rem; color: var(--ink-3); text-align: center; }
+  .kitchen, .steps, .regs, .road, .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 3.5rem; }
+  .kcard, .rcard, .tier { background: var(--paper); border-radius: var(--r); padding: 2.2rem 2rem; }
+  .tier { background: var(--mist); }
+  .k-tag, .r-when { font-weight: 600; color: var(--brand); font-size: 1rem; }
+  .kcard h3, .rcard h3, .step h3, .tier h3 { font-size: 1.5rem; margin: .5rem 0 .7rem; }
+  .kcard p:last-child, .rcard p:last-child, .step p { font-size: 1.05rem; }
+  .step { border-top: 2px solid var(--ink); padding-top: 1.6rem; }
+  .step-n { font-size: 2.6rem; font-weight: 700; letter-spacing: -0.04em; background: linear-gradient(92deg, var(--brand), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .reg { background: var(--night-2); border-radius: var(--r); padding: 2.4rem 2.2rem; }
+  .reg h3 { color: #f5f5f7; font-size: 1.45rem; margin-bottom: .7rem; }
+  .reg p { color: #a1a1a6; font-size: 1.05rem; }
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem; align-items: start; }
+  .people > div { padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+  .p-role { font-weight: 700; color: var(--ink); font-size: 1.1rem; margin-bottom: .25rem; }
+  .team { max-width: 860px; margin: 2.5rem auto 0; text-align: center; font-size: 1.1rem; }
+  .team b { color: var(--ink); }
+  .t-price { margin-top: 1rem; font-weight: 600; color: var(--ink); }
+  .t-val { margin-top: .4rem; color: var(--brand); }
+  .ticket { display: grid; grid-template-columns: 1.7fr 1fr; border-radius: var(--r); overflow: hidden; background: var(--mist); }
+  .t-main { padding: clamp(2.2rem, 5vw, 3.6rem); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--r) 0 0 var(--r); }
+  .t-side { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .9rem; padding: 2.4rem clamp(2rem, 4vw, 3rem); border-left: 2px dashed var(--line); }
+  @media (max-width: 760px) { .ticket { grid-template-columns: 1fr; } .t-main { border-radius: var(--r) var(--r) 0 0; } .t-side { border-left: 0; border-top: 2px dashed var(--line); } }
+</style>

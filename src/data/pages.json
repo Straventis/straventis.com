@@ -1,6 +1,5 @@
 [
   { "slug": "capabilities", "title": "Capabilities", "group": "main", "intro": "How we help teams turn strategy into shipped products." },
-  { "slug": "case-studies", "title": "Case Studies", "group": "main", "intro": "Examples of our work with clients." },
   { "slug": "artificial-intelligence-ai", "title": "Artificial Intelligence (AI)", "group": "capabilities" },
   { "slug": "people-development", "title": "People Development", "group": "capabilities" },
   { "slug": "operational-excellence", "title": "Operational Excellence", "group": "capabilities" },
