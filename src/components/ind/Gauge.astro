@@ -1,0 +1,23 @@
+---
+// Automotive: a speedometer sweeping up with lane markers rushing past.
+const { a, b } = Astro.props;
+const ticks = Array.from({ length: 13 }, (_, i) => -90 + i * 15);
+---
+<svg class="gauge" viewBox="0 0 280 220" aria-hidden="true">
+  <defs><linearGradient id="g-auto" x1="0" x2="1"><stop offset="0" stop-color={a}/><stop offset="1" stop-color={b}/></linearGradient></defs>
+  <path d="M40 150 A100 100 0 1 1 240 150" fill="none" stroke="#e6e6e8" stroke-width="14" stroke-linecap="round"/>
+  <path class="arc" d="M40 150 A100 100 0 1 1 240 150" fill="none" stroke="url(#g-auto)" stroke-width="14" stroke-linecap="round" pathLength="100"/>
+  {ticks.map((t) => <line x1="140" y1="62" x2="140" y2="72" stroke="#86888f" stroke-width="2" transform={`rotate(${t} 140 150)`}/>)}
+  <g class="needle"><line x1="140" y1="150" x2="140" y2="78" stroke="#111214" stroke-width="4" stroke-linecap="round"/></g>
+  <circle cx="140" cy="150" r="9" fill="#111214"/>
+  <g class="lane">{[0, 1, 2, 3, 4, 5, 6].map((i) => <rect x={i * 48} y="200" width="26" height="5" rx="2.5" fill={a}/>)}</g>
+</svg>
+<style>
+  .gauge { width: 300px; }
+  .arc { stroke-dasharray: 100; animation: fill 4s cubic-bezier(.3,.8,.2,1) infinite; }
+  .needle { transform-origin: 140px 150px; animation: sweep 4s cubic-bezier(.3,.8,.2,1) infinite; }
+  .lane { animation: drive .6s linear infinite; }
+  @keyframes fill { 0% { stroke-dashoffset: 100; } 55%, 80% { stroke-dashoffset: 8; } 100% { stroke-dashoffset: 100; } }
+  @keyframes sweep { 0% { transform: rotate(-90deg); } 55%, 80% { transform: rotate(75deg); } 100% { transform: rotate(-90deg); } }
+  @keyframes drive { to { transform: translateX(-48px); } }
+</style>

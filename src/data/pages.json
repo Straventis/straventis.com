@@ -1,12 +1,6 @@
 [
-  { "slug": "industries", "title": "Industries", "group": "main", "intro": "The industries we serve." },
   { "slug": "capabilities", "title": "Capabilities", "group": "main", "intro": "How we help teams turn strategy into shipped products." },
   { "slug": "case-studies", "title": "Case Studies", "group": "main", "intro": "Examples of our work with clients." },
-  { "slug": "automotive", "title": "Automotive", "group": "industries" },
-  { "slug": "media-technology", "title": "Media & Technology", "group": "industries" },
-  { "slug": "information-technology", "title": "Information Technology", "group": "industries" },
-  { "slug": "manufacturing", "title": "Manufacturing", "group": "industries" },
-  { "slug": "supply-chain", "title": "Supply Chain", "group": "industries" },
   { "slug": "artificial-intelligence-ai", "title": "Artificial Intelligence (AI)", "group": "capabilities" },
   { "slug": "people-development", "title": "People Development", "group": "capabilities" },
   { "slug": "operational-excellence", "title": "Operational Excellence", "group": "capabilities" },

@@ -1,0 +1,95 @@
+---
+import Base from '../../layouts/Base.astro';
+import IndustryArt from './IndustryArt.astro';
+import { industries } from '../../data/industries';
+import { url } from '../../lib/url';
+const ind = industries.find((i) => i.slug === Astro.props.slug)!;
+const others = industries.filter((i) => i.slug !== ind.slug);
+---
+<Base title={ind.title} description={ind.summary}>
+  <div class="ind" style={`--ia:${ind.a};--ib:${ind.b}`}>
+    <section class="band center ihero">
+      <div class="wrap">
+        <p class="eyebrow reveal"><a href={url('/industries')}>Industries</a></p>
+        <h1 class="display reveal"><span class="igrad">{ind.title}.</span></h1>
+        <p class="sub reveal" style="max-width:760px;margin:1.2rem auto 0">{ind.tagline}</p>
+        <div class="reveal iart"><IndustryArt art={ind.art} a={ind.a} b={ind.b} /></div>
+        <p class="reveal ilede">{ind.intro}</p>
+      </div>
+    </section>
+
+    <section class="band mist">
+      <div class="wrap">
+        <p class="eyebrow center reveal">What the market needs</p>
+        <h2 class="headline center reveal">The pressure is real.</h2>
+        <div class="needs">
+          {ind.needs.map(([h, p], i) => <article class="need reveal"><span class="num">0{i + 1}</span><h3>{h}</h3><p>{p}</p></article>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="band night">
+      <div class="wrap">
+        <p class="eyebrow center reveal" style="color:#86888f">How we add value</p>
+        <h2 class="headline center reveal">Where Straventis <span class="igrad">makes the difference.</span></h2>
+        <div class="values">
+          {ind.value.map(([h, p]) => <article class="val reveal"><h3>{h}</h3><p>{p}</p></article>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap split">
+        <div class="reveal">
+          <p class="eyebrow">What we do</p>
+          <h2 class="headline">Hands-on, <span class="igrad">end to end.</span></h2>
+        </div>
+        <ul class="svc reveal">{ind.services.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="band mist">
+      <div class="wrap">
+        <p class="eyebrow center reveal">What you get</p>
+        <h2 class="headline center reveal">Deliverables your team keeps.</h2>
+        <div class="dels">
+          {ind.deliverables.map(([h, p]) => <article class="del reveal"><span class="dot"></span><h3>{h}</h3><p>{p}</p></article>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="band center">
+      <div class="wrap" style="max-width:760px">
+        <h2 class="headline reveal">Building in {ind.title.toLowerCase()}?</h2>
+        <p class="sub reveal" style="margin-top:1rem">Tell us what you’re working on. We’ll help you scope it, ship it and scale it.</p>
+        <p class="reveal" style="margin-top:2rem"><a class="pill ipill" href={url('/book')}>Book a call</a></p>
+        <div class="links reveal" style="margin-top:3rem">{others.map((o) => <a href={url(`/${o.slug}`)}>{o.title}</a>)}</div>
+      </div>
+    </section>
+  </div>
+</Base>
+<style>
+  .igrad { background: linear-gradient(92deg, var(--ia), var(--ib)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ihero { padding-bottom: 4rem; }
+  .ihero .eyebrow a { color: var(--ink-3); }
+  .iart { margin: 3rem auto 0; display: grid; place-items: center; }
+  .ilede { max-width: 780px; margin: 3rem auto 0; font-size: 1.2rem; }
+  .needs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 3.5rem; }
+  .need { background: var(--paper); border-radius: var(--r); padding: 2.2rem 2rem; }
+  .need .num { font-weight: 700; font-size: 1rem; color: var(--ia); }
+  .need h3, .del h3 { font-size: 1.4rem; margin: .8rem 0 .6rem; }
+  .need p, .del p { font-size: 1.05rem; }
+  .values { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 3.5rem; }
+  .val { background: var(--night-2); border-radius: var(--r); padding: 2.4rem 2.2rem; border-top: 3px solid var(--ia); }
+  .val h3 { font-size: 1.45rem; color: #f5f5f7; margin-bottom: .7rem; }
+  .val p { color: #a1a1a6; font-size: 1.05rem; }
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem; align-items: start; }
+  .svc { list-style: none; margin: 0; padding: 0; }
+  .svc li { font-size: 1.2rem; font-weight: 500; padding: 1.1rem 0; border-bottom: 1px solid var(--line); display: flex; gap: .9rem; align-items: center; }
+  .svc li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--ia), var(--ib)); }
+  .dels { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 3.5rem; }
+  .del { background: var(--paper); border-radius: var(--r); padding: 2.2rem 2rem; }
+  .dot { display: block; width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, var(--ia), var(--ib)); }
+  .ipill { background: linear-gradient(92deg, var(--ia), var(--ib)); }
+  .ipill:hover { filter: brightness(.95); background: linear-gradient(92deg, var(--ia), var(--ib)); }
+</style>

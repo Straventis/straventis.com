@@ -1,0 +1,29 @@
+---
+// Manufacturing: interlocking gears driving a conveyor of finished products.
+const { a, b } = Astro.props;
+const gear = (r: number, teeth: number) => {
+  const pts: string[] = [];
+  for (let i = 0; i < teeth * 2; i++) {
+    const ang = (Math.PI * i) / teeth; const rr = i % 2 ? r : r + 9;
+    const s = Math.PI / teeth / 2;
+    pts.push(`${(Math.cos(ang - s) * rr).toFixed(1)},${(Math.sin(ang - s) * rr).toFixed(1)}`, `${(Math.cos(ang + s) * rr).toFixed(1)},${(Math.sin(ang + s) * rr).toFixed(1)}`);
+  }
+  return pts.join(' ');
+};
+---
+<svg class="gears" viewBox="0 0 300 220" aria-hidden="true">
+  <defs><linearGradient id="g-mfg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color={a}/><stop offset="1" stop-color={b}/></linearGradient></defs>
+  <g transform="translate(110 85)"><g class="cw"><polygon points={gear(46, 12)} fill="url(#g-mfg)"/><circle r="16" fill="#fff"/></g></g>
+  <g transform="translate(193 60)"><g class="ccw"><polygon points={gear(28, 8)} fill="#111214"/><circle r="9" fill="#fff"/></g></g>
+  <rect x="20" y="170" width="260" height="10" rx="5" fill="#d2d2d7"/>
+  <g class="belt">{[0, 1, 2, 3, 4, 5].map((i) => <rect x={i * 60 - 10} y="146" width="24" height="24" rx="5" fill={i % 2 ? b : a}/>)}</g>
+  {[40, 100, 160, 220, 260].map((x) => <circle cx={x} cy="190" r="7" fill="#e6e6e8" stroke="#86888f" stroke-width="2"/>)}
+</svg>
+<style>
+  .gears { width: 320px; overflow: hidden; }
+  .cw { animation: spin 8s linear infinite; }
+  .ccw { animation: spin 5.4s linear infinite reverse; }
+  .belt { animation: belt 2.4s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes belt { to { transform: translateX(60px); } }
+</style>
