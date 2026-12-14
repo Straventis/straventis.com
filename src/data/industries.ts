@@ -12,7 +12,7 @@ export const industries: Industry[] = [
     slug: 'automotive', title: 'Automotive', art: 'gauge', a: '#ff5a36', b: '#ffb547',
     tagline: 'From software-defined vehicles to the showroom.',
     summary: 'Help OEMs, suppliers and mobility teams turn software, data and EV programs into products that ship on time and earn their keep.',
-    intro: 'Vehicles are becoming software products, but most automotive organizations still plan like hardware companies. We help teams bring product discipline to connected, electric and software-defined programs, without losing the safety and quality rigor the industry runs on.',
+    intro: 'Vehicles are becoming consumer products. The market expects regular updates and new features, and drivers expect cars that are smarter, safer and more reliable, an extension of the living room. Yet most automotive organizations still plan like hardware companies. We help teams bring product discipline to connected, electric and software-defined programs, without losing the safety and quality rigor the industry runs on.',
     needs: [
       ['Software-speed delivery', 'Release cycles measured in weeks, not model years, across vehicle, cloud and app.'],
       ['Clear product ownership', 'One accountable roadmap across OEM, Tier 1 and software partners.'],
