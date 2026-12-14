@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactCta from '../components/ContactCta.astro';
+const products = [
+  { name: 'AURI-X', tag: 'Personal intelligence layer', href: 'https://aurix.straventis.com',
+    text: 'One workspace for working with AI, with the conversations, agents, and knowledge kept in infrastructure you control instead of locked inside someone else’s product. Change the model provider without the workspace, memory, or agents starting over.' },
+  { name: 'ContentIQ', tag: 'Content intelligence', href: 'https://contentiq.straventis.com',
+    text: 'Brings your social performance, audience growth, content patterns, and conversations into one focused view, so you stop collecting metrics and start reading the signal.' },
+];
+---
+<Base title="Products" description="Products built by Straventis Advisory Group: AURI-X and ContentIQ.">
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Products</p>
+      <h1>What we build</h1>
+      <p class="lead">We practice what we advise: these are products we design, build, and run ourselves.</p>
+      <div class="grid two" style="margin-top:2rem; align-items:stretch">
+        {products.map((p) => (
+          <div class="card">
+            <p class="eyebrow">{p.tag}</p>
+            <h2>{p.name}</h2>
+            <p>{p.text}</p>
+            <a class="btn" href={p.href}>Visit {p.name} →</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <ContactCta />
+</Base>

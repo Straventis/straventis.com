@@ -1,17 +1,30 @@
 ---
-// Placeholder for every page on the current Squarespace site, at the same URL,
-// so links and search rankings carry over. Replace each with real content.
+// Pages that exist in the Squarespace navigation but have no content there yet.
+// Kept at the same URLs so links keep working; fill in as content is written.
 import Base from '../layouts/Base.astro';
+import ContactCta from '../components/ContactCta.astro';
+import { url } from '../lib/url';
 import pages from '../data/pages.json';
 
 export function getStaticPaths() {
   return pages.map((p) => ({ params: { slug: p.slug }, props: p }));
 }
-const { title, group } = Astro.props;
+const { title, intro } = Astro.props as { title: string; intro?: string };
 const children = pages.filter((p) => p.group === Astro.params.slug);
 ---
 <Base title={title}>
-  <h1>{title}</h1>
-  <p><em>Content is being moved over from the current site.</em></p>
-  {children.length > 0 && <ul>{children.map((c) => <li><a href={`/${c.slug}`}>{c.title}</a></li>)}</ul>}
+  <section class="section">
+    <div class="wrap">
+      <h1>{title}</h1>
+      {intro && <p class="lead">{intro}</p>}
+      {children.length > 0 ? (
+        <div class="grid cards" style="margin-top:1.5rem">
+          {children.map((c) => <a class="card" href={url(`/${c.slug}`)} style="text-decoration:none"><h4>{c.title}</h4><p>Coming soon</p></a>)}
+        </div>
+      ) : (
+        <p>This page is coming soon. In the meantime, we’d be glad to talk.</p>
+      )}
+    </div>
+  </section>
+  <ContactCta />
 </Base>

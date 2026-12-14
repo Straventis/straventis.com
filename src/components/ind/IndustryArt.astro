@@ -1,0 +1,8 @@
+---
+import Gauge from './Gauge.astro'; import Wave from './Wave.astro'; import Network from './Network.astro'; import Gears from './Gears.astro';
+const { art, a, b } = Astro.props;
+---
+{art === 'gauge' && <Gauge a={a} b={b} />}
+{art === 'wave' && <Wave a={a} b={b} />}
+{art === 'network' && <Network a={a} b={b} />}
+{art === 'gears' && <Gears a={a} b={b} />}

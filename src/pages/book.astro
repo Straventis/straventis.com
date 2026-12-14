@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact } from '../data/site';
+// TODO (ClickUp "Replace Book now / scheduling"): embed the new scheduler here.
+---
+<Base title="Book a Call">
+  <section class="section">
+    <div class="wrap" style="max-width:760px; text-align:center">
+      <p class="eyebrow">Book now</p>
+      <h1>Let’s talk about what you’re building</h1>
+      <p class="lead">Online booking is moving to a new scheduler. Until it’s ready, reach us directly and we’ll find a time.</p>
+      <p><a class="btn" href={`mailto:${contact.email}?subject=Book%20a%20call`}>Email {contact.email}</a></p>
+      <p>Call or text <a href={`tel:${contact.phoneHref}`}>{contact.phone}</a></p>
+    </div>
+  </section>
+</Base>

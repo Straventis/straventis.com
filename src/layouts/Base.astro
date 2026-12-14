@@ -1,41 +1,77 @@
 ---
-interface Props { title: string; description?: string }
-const { title, description = 'Straventis Advisory Group helps founders and leadership teams turn ideas into market-ready products.' } = Astro.props;
-const nav = [
-  ['Products', '/products'], ['Industries', '/industries'], ['Capabilities', '/capabilities'],
-  ['Case Studies', '/case-studies'], ['About Us', '/about-us'],
-];
-const canonical = new URL(Astro.url.pathname, Astro.site);
+import '../styles/global.css';
+import { url } from '../lib/url';
+import { nav, contact } from '../data/site';
+
+interface Props { title: string; description?: string; dark?: boolean }
+const {
+  title,
+  description = 'StraVentis Advisory Group specializes in turning ideas into market-ready products with strategic guidance, operational discipline, and rapid execution for businesses and leaders.',
+} = Astro.props;
+const sandbox = import.meta.env.BASE_URL !== '/';
+const fullTitle = title === 'Home' ? 'Straventis Advisory Group | Where Strategy Meets Execution' : `${title} | Straventis`;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title === 'Home' ? 'StraVentis Advisory Group | Accelerate Growth Today' : `${title} | StraVentis Advisory Group`}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {sandbox && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#ffffff" />
+    <script is:inline>document.documentElement.classList.add(location.search.includes('static') ? 'static' : 'js');</script>
   </head>
   <body>
-    <header>
-      <a href="/" class="brand">StraVentis Advisory Group</a>
-      <nav>{nav.map(([label, href]) => <a href={href}>{label}</a>)}<a class="cta" href="/book">Book now</a></nav>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="gnav">
+      <div class="wrap gnav-in">
+        <a class="mark" href={url('/')} aria-label="Straventis home">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17 L10 11 L14 14 L20 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="6" r="2.2" fill="currentColor"/></svg>
+          <span>Straventis</span>
+        </a>
+        <nav aria-label="Main">
+          {nav.map((n) => <a href={url(n.href)}>{n.label}</a>)}
+          <a href={url('/why-us')}>Why Us</a>
+        </nav>
+        <a class="gnav-cta" href={url('/book')}>Book a call</a>
+      </div>
     </header>
-    <main><slot /></main>
-    <footer>
-      <p>4030 Wake Forest Road, STE 349, Raleigh, NC 27609 USA</p>
-      <p><a href="mailto:info@straventis.com">info@straventis.com</a> · <a href="tel:+19192982963">+1 (919) 298-2963</a></p>
-      <p><a href="https://blog.straventis.com">Blog</a> · <a href="https://aurix.straventis.com">AURI-X</a> · <a href="https://contentiq.straventis.com">ContentIQ</a> · <a href="/privacy-policy">Privacy Policy</a></p>
+    {sandbox && <div class="preview-note">Preview site · the live site is still at straventis.com</div>}
+    <main id="content"><slot /></main>
+    <footer class="gfoot">
+      <div class="wrap">
+        <div class="gfoot-cols">
+          <div><h4>Explore</h4><a href={url('/products')}>Products</a><a href={url('/industries')}>Industries</a><a href={url('/capabilities')}>Capabilities</a><a href={url('/case-studies')}>Case Studies</a></div>
+          <div><h4>Company</h4><a href={url('/about')}>Who We Are</a><a href={url('/about-us')}>Leadership</a><a href={url('/why-us')}>Why Us</a><a href={url('/our-governance')}>Governance</a><a href={url('/careers')}>Careers</a></div>
+          <div><h4>Products</h4><a href="https://aurix.straventis.com">AURI-X</a><a href="https://contentiq.straventis.com">ContentIQ</a><a href="https://blog.straventis.com">Blog</a></div>
+          <div><h4>Contact</h4><a href={`mailto:${contact.email}`}>{contact.email}</a><a href={`tel:${contact.phoneHref}`}>{contact.phone}</a><span>{contact.address}</span></div>
+        </div>
+        <div class="gfoot-legal"><span>Copyright © {new Date().getFullYear()} Straventis Advisory Group. All rights reserved.</span><a href={url('/privacy-policy')}>Privacy Policy</a></div>
+      </div>
     </footer>
-    <style is:global>
-      body { font-family: system-ui, sans-serif; margin: 0; color: #1a1a1a; line-height: 1.6; }
-      header, main, footer { max-width: 1080px; margin: 0 auto; padding: 1.25rem; }
-      header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-      nav { display: flex; gap: 1rem; flex-wrap: wrap; }
-      a { color: inherit; }
-      .brand { font-weight: 700; text-decoration: none; }
-      .cta { background: #111; color: #fff; padding: .35rem .8rem; border-radius: 4px; text-decoration: none; }
-      footer { border-top: 1px solid #ddd; font-size: .9rem; color: #555; }
+    <script>
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    </script>
+    <style>
+      .gnav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.78); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,.06); }
+      .gnav-in { height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+      .mark { display: flex; align-items: center; gap: .45rem; color: var(--ink); font-weight: 700; letter-spacing: -0.02em; font-size: 1.2rem; }
+      .mark:hover { text-decoration: none; }
+      .gnav nav { display: flex; gap: 2rem; }
+      .gnav nav a, .gnav-cta { color: var(--ink); font-size: 1.05rem; opacity: .85; }
+      .gnav nav a:hover { opacity: 1; text-decoration: none; }
+      .gnav-cta { background: var(--ink); color: #fff; opacity: 1; padding: .35rem .85rem; border-radius: 999px; }
+      .gnav-cta:hover { text-decoration: none; background: #333; }
+      @media (max-width: 860px) { .gnav nav { display: none; } }
+      .preview-note { text-align: center; font-size: 1.05rem; color: var(--ink-3); padding: .45rem; background: var(--mist); }
+      .gfoot { background: var(--mist); font-size: 1.05rem; color: var(--ink-3); padding: 2.5rem 0 1.5rem; }
+      .gfoot-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+      .gfoot h4 { font-size: 1.05rem; color: var(--ink); font-weight: 600; letter-spacing: 0; margin-bottom: .6rem; }
+      .gfoot a, .gfoot span { display: block; color: var(--ink-2); margin-bottom: .45rem; }
+      .gfoot-legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding-top: 1rem; }
+      .gfoot-legal a { display: inline; }
     </style>
   </body>
 </html>
