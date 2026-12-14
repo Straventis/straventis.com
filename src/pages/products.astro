@@ -1,30 +1,46 @@
 ---
 import Base from '../layouts/Base.astro';
-import ContactCta from '../components/ContactCta.astro';
-const products = [
-  { name: 'AURI-X', tag: 'Personal intelligence layer', href: 'https://aurix.straventis.com',
-    text: 'One workspace for working with AI, with the conversations, agents, and knowledge kept in infrastructure you control instead of locked inside someone else’s product. Change the model provider without the workspace, memory, or agents starting over.' },
-  { name: 'ContentIQ', tag: 'Content intelligence', href: 'https://contentiq.straventis.com',
-    text: 'Brings your social performance, audience growth, content patterns, and conversations into one focused view, so you stop collecting metrics and start reading the signal.' },
-];
+import ProductArt from '../components/prod/ProductArt.astro';
+import { products } from '../data/products';
+import { url } from '../lib/url';
 ---
 <Base title="Products" description="Products built by Straventis Advisory Group: AURI-X and ContentIQ.">
-  <section class="section">
+  <section class="band center" style="padding-bottom:3rem">
     <div class="wrap">
-      <p class="eyebrow">Products</p>
-      <h1>What we build</h1>
-      <p class="lead">We practice what we advise: these are products we design, build, and run ourselves.</p>
-      <div class="grid two" style="margin-top:2rem; align-items:stretch">
+      <p class="eyebrow reveal">Products</p>
+      <h1 class="display reveal">We build what<br /><span class="gradient-text">we advise.</span></h1>
+      <p class="sub reveal" style="max-width:760px;margin:1.2rem auto 0">These are products we design, build and run ourselves. Every lesson we share with clients, we learned shipping these first.</p>
+    </div>
+  </section>
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="tiles">
         {products.map((p) => (
-          <div class="card">
-            <p class="eyebrow">{p.tag}</p>
-            <h2>{p.name}</h2>
-            <p>{p.text}</p>
-            <a class="btn" href={p.href}>Visit {p.name} →</a>
-          </div>
+          <a class="tile ptile reveal" href={url(`/products/${p.slug}`)} style={`--ia:${p.a};--ib:${p.b}`}>
+            <p class="eyebrow">{p.kind}</p>
+            <h2 class="title">{p.name}</h2>
+            <p class="tag">{p.tagline}</p>
+            <p>{p.summary}</p>
+            <span class="more">Learn more ›</span>
+            <div class="art"><ProductArt art={p.art} a={p.a} b={p.b} /></div>
+          </a>
         ))}
       </div>
     </div>
   </section>
-  <ContactCta />
+  <section class="band mist center">
+    <div class="wrap" style="max-width:760px">
+      <h2 class="headline reveal">Building a product of your own?</h2>
+      <p class="sub reveal" style="margin-top:1rem">We bring the same playbook to your team: scope it, ship it, scale it.</p>
+      <p class="reveal" style="margin-top:2rem"><a class="pill" href={url('/book')}>Book a call</a></p>
+    </div>
+  </section>
 </Base>
+<style>
+  .ptile { color: var(--ink); min-height: 640px; transition: transform .4s ease; }
+  .ptile:hover { text-decoration: none; transform: scale(1.01); }
+  .ptile .eyebrow, .ptile .title { background: linear-gradient(92deg, var(--ia), var(--ib)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ptile .tag { color: var(--ink); font-weight: 600; font-size: 1.3rem; }
+  .ptile > p:not(.eyebrow):not(.tag) { color: var(--ink-2); }
+  .more { margin-top: 1.2rem; color: var(--ia); font-size: 1.1rem; filter: brightness(.85); }
+</style>
