@@ -7,10 +7,10 @@ const steps = [
   ['Engineer the features', 'Turn trusted data into the signals a model can learn from. Good features carry most of the value; the model choice matters far less than people think.'],
   ['Scale the models', 'Only now do models pay off. Start small, measure against a baseline, and scale what earns its keep. Swapping or retraining a model is cheap when the platform underneath is solid.'],
 ];
-const medallion = [
-  ['Bronze', 'Raw, as it landed', 'Every source lands untouched, with where it came from and when tagged at ingest, so lineage is never a guess.', '#c2410c', '#f59e0b'],
-  ['Silver', 'Clean and safe', 'Validated, de-duplicated and joined. Privacy is handled before storage: each sensitive field is anonymized, removed or passed through on purpose.', '#64748b', '#94a3b8'],
-  ['Gold', 'One source of truth', 'Curated, business-ready data on one canonical model. Role-based access decides who sees what, and partners only ever see curated data.', '#ca8a04', '#eab308'],
+const layers = [
+  ['Raw', 'As it landed', 'Every source lands untouched, with where it came from and when tagged at ingest, so lineage is never a guess.', '#86888f', '#b4b6bd'],
+  ['Refined', 'Clean and safe', 'Validated, de-duplicated and joined. Privacy is handled before storage: each sensitive field is anonymized, removed or passed through on purpose.', '#2a6df4', '#5fa0ff'],
+  ['Ready', 'One source of truth', 'Curated, business-ready data on one canonical model. Role-based access decides who sees what, and partners only ever see curated data.', '#7c3aed', '#06b6d4'],
 ];
 const principles = [
   ['Platform, not custom', 'One canonical data model that many products build on. Configure, don’t customize.'],
@@ -18,7 +18,7 @@ const principles = [
   ['Trade-offs on purpose', 'Fast, cheap experiments first. Pay for real-time only where it matters, run batch where it’s fine, and pick tools by workload.'],
   ['Secure and accountable', 'Built with frameworks like the NIST AI Risk Management Framework and ISO/IEC 27001 in mind from day one.'],
 ];
-const help = ['AI opportunity discovery and use-case prioritization', 'Data platform strategy and roadmap', 'Medallion architecture and data governance', 'Feature engineering and evaluation plans', 'Build-vs-buy and tooling decisions by workload', 'Responsible AI guardrails and risk reviews'];
+const help = ['AI opportunity discovery and use-case prioritization', 'Data platform strategy and roadmap', 'Layered data architecture and governance', 'Feature engineering and evaluation plans', 'Build-vs-buy and tooling decisions by workload', 'Responsible AI guardrails and risk reviews'];
 ---
 <Base title="Artificial Intelligence" description="My take on AI product development: build the data platform first, engineer your features, then scale the models.">
   <div class="ai">
@@ -46,9 +46,9 @@ const help = ['AI opportunity discovery and use-case prioritization', 'Data plat
       <div class="wrap">
         <p class="eyebrow center reveal">Governed data by design</p>
         <h2 class="headline center reveal">From raw to <span class="agrad">ready.</span></h2>
-        <p class="sub center reveal" style="max-width:760px;margin:1.2rem auto 0">A medallion pipeline moves data from what landed to what you can trust, one layer at a time.</p>
+        <p class="sub center reveal" style="max-width:760px;margin:1.2rem auto 0">A layered pipeline moves data from what landed to what you can trust, one step at a time.</p>
         <div class="medal">
-          {medallion.map(([n, t, p, a, b]) => <article class="med reveal" style={`--ma:${a};--mb:${b}`}><span class="mtag">{n}</span><h3>{t}</h3><p>{p}</p></article>)}
+          {layers.map(([n, t, p, a, b]) => <article class="med reveal" style={`--ma:${a};--mb:${b}`}><span class="mtag">{n}</span><h3>{t}</h3><p>{p}</p></article>)}
         </div>
       </div>
     </section>
