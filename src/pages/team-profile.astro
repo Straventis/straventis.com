@@ -1,22 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import { images } from '../data/site';
+import Redirect from '../components/Redirect.astro';
 ---
-<Base title="Caleb Thiruchendru, Webmaster">
-  <section class="section">
-    <div class="wrap" style="max-width:860px">
-      <div class="person">
-        <img src={images.caleb} alt="Caleb Thiruchendru" width="180" height="180" />
-        <div>
-          <h1>Caleb Thiruchendru</h1>
-          <p class="eyebrow">Webmaster | Website & Digital Platform Lead</p>
-          <p>Caleb serves as the central owner of Straventis Advisory Group’s end-to-end website and digital platform management, helping strengthen the firm’s online presence through a blend of visual design, no-code development, and operational discipline.</p>
-          <p>He leads the design, build, and ongoing management of responsive websites using platforms such as Webflow, Framer, and Squarespace, supporting complex CMS structures, integrations, and content updates. Caleb also acts as the primary steward of the firm’s digital infrastructure, overseeing SSL configuration, access controls, DNS management, and basic cybersecurity protocols to ensure reliability and security.</p>
-          <p>Working closely with senior leadership, Caleb helps establish content frameworks, publication standards, and digital governance practices, supporting compliance considerations such as GDPR and ADA accessibility. He also contributes to brand consistency by maintaining visual assets, navigation UI, and design elements across all digital touchpoints.</p>
-          <h4>Beyond Work</h4>
-          <p>Outside of his role at Straventis, Caleb enjoys cooking and creating recipes from scratch using simple ingredients, staying active with badminton, and gaming—particularly Call of Duty, Rainbow Six, and Fortnite. He is passionate about school and is strongly interested in pursuing higher education in business or accounting. He also enjoys healthy debates and the occasional spirited argument with his dad.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-</Base>
+<Redirect to="/about-us" />

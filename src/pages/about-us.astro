@@ -68,7 +68,7 @@ const compare = [
   <section class="band">
     <div class="wrap">
       <p class="eyebrow center reveal">Who you’ll work with</p>
-      <h2 class="headline center reveal">The people behind <span class="gradient-text">Straventis.</span></h2>
+      <h2 class="headline center reveal">One practitioner. <span class="gradient-text">Start to finish.</span></h2>
       <article class="lead-card reveal">
         <img src={images.santhosh} alt="Santhosh Thiruchendru" width="180" height="180" />
         <div>
@@ -79,11 +79,6 @@ const compare = [
           <details class="more-bio"><summary>Beyond work</summary><p>Outside of Straventis, Santhosh values continuous learning, creativity, and personal growth. He enjoys reading and exploring ideas around leadership, psychology, and human development, and finds balance through fitness, travel, and time spent in nature. A lifelong learner, he values thoughtful conversations, mentorship, and experiences that challenge perspective and build resilience. Above all, he prioritizes family and believes strong leadership begins with self-awareness, humility, and intentional living.</p></details>
         </div>
       </article>
-      <a class="sm-card reveal" href={url('/team-profile')}>
-        <img src={images.caleb} alt="Caleb Thiruchendru" width="96" height="96" />
-        <div><h3>Caleb Thiruchendru</h3><p class="role">Webmaster · Website & Digital Platform Lead</p><p>Owns the Straventis website and digital platform, from visual design to day-to-day operations.</p></div>
-        <span class="go">›</span>
-      </a>
     </div>
   </section>
 
@@ -185,18 +180,12 @@ const compare = [
   /* People. */
   .lead-card { display: grid; grid-template-columns: 180px 1fr; gap: 2.4rem; background: var(--mist); border-radius: var(--r); padding: 2.8rem; margin-top: 3.5rem; align-items: start; }
   .lead-card img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; }
-  .lead-card h3, .sm-card h3 { font-size: 1.8rem; }
+  .lead-card h3 { font-size: 1.8rem; }
   .role { color: var(--ink-3); font-weight: 600; font-size: 1.05rem; margin-top: .4rem; }
   .lead-card p:not(.role) { font-size: 1.1rem; margin-top: 1rem; }
   .more-bio { margin-top: 1.2rem; }
   .more-bio summary { cursor: pointer; font-weight: 600; color: var(--brand); font-size: 1.05rem; }
-  .sm-card { display: grid; grid-template-columns: 96px 1fr auto; gap: 1.6rem; align-items: center; background: var(--mist); border-radius: var(--r); padding: 1.8rem 2.2rem; margin-top: 14px; color: var(--ink); transition: transform .4s ease; }
-  .sm-card:hover { text-decoration: none; transform: scale(1.01); }
-  .sm-card img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
-  .sm-card h3 { font-size: 1.4rem; }
-  .sm-card p:not(.role) { margin-top: .5rem; font-size: 1.05rem; }
-  .go { font-size: 2rem; color: var(--ink-3); }
   .lead-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem; align-items: start; }
   .lead-text p { font-size: 1.2rem; }
-  @media (max-width: 640px) { .lead-card { grid-template-columns: 1fr; padding: 2rem 1.6rem; } .lead-card img { width: 120px; height: 120px; } .sm-card { grid-template-columns: 64px 1fr; padding: 1.4rem; } .sm-card img { width: 64px; height: 64px; } .go { display: none; } }
+  @media (max-width: 640px) { .lead-card { grid-template-columns: 1fr; padding: 2rem 1.6rem; } .lead-card img { width: 120px; height: 120px; } }
 </style>

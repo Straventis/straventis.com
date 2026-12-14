@@ -3,9 +3,10 @@
 /scheduletime                                             /book          301
 /new-page-1                                               /products      301
 /cart                                                     /              301
-/team-profile/webmaster-website-amp-digital-platform-lead /team-profile  301
-/team-profile/tag/*                                       /team-profile  301
+/team-profile/webmaster-website-amp-digital-platform-lead /about-us       301
+/team-profile/tag/*                                       /about-us       301
 /supply-chain                                             /industries    301
 /why-us                                                   /about-us      301
 /about                                                    /about-us      301
 /leadership-team                                          /about-us      301
+/team-profile                                              /about-us      301

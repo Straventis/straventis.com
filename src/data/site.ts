@@ -10,7 +10,6 @@ export const images = {
   governanceBg: sq('7ddf3921-2f08-433a-90d1-f13fb565750c/OurGovernancebackground.png'),
   governanceFramework: sq('9776f0d7-bc69-4cb4-b700-721ce7cea353/Governance+Framework.png'),
   santhosh: url('/images/santhosh.webp'),
-  caleb: url('/images/caleb.webp'),
 };
 
 export const contact = {
