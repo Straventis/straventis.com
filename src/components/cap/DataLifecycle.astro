@@ -28,7 +28,7 @@ const arrows = [[200, 258], [404, 470], [612, 676], [796, 862], [952, 1008]];
     <marker id="dl-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#c9cbe0"/></marker>
   </defs>
 
-  {stages.map(([x, t, s], i) => <g><text x={x} y="34" text-anchor="middle" class="st">{`${i + 1} · ${t}`}</text><text x={x} y="54" text-anchor="middle" class="ss">{s}</text></g>)}
+  {stages.map(([x, t, s], i) => <g><text x={x} y="28" text-anchor="middle" class="st">{`${i + 1} · ${t}`}</text><text x={x} y="54" text-anchor="middle" class="ss">{s}</text></g>)}
   <rect x="20" y="70" width="180" height="180" rx="18" class="box"/>
   <rect x="258" y="70" width="146" height="180" rx="18" class="box"/>
   <rect x="470" y="70" width="142" height="180" rx="18" class="box"/>
@@ -68,21 +68,21 @@ const arrows = [[200, 258], [404, 470], [612, 676], [796, 862], [952, 1008]];
   {people.map(([x, y], i) => <g class="user" style={`animation-delay:${1 + i * 0.4}s`}><circle cx={x} cy={y - 7} r="7" fill="#22d3ee"/><path d={`M${x - 11} ${y + 13} a11 10 0 0 1 22 0 z`} fill="#22d3ee"/></g>)}
 
   {/* Governance underneath everything */}
-  <rect x="20" y="334" width="1060" height="30" rx="15" class="gov"/>
-  <path d="M40 341 l9 -3 l9 3 v7 c0 6 -4 9 -9 11 c-5 -2 -9 -5 -9 -11 z" fill="url(#dl-g)"/>
-  <text x="68" y="354" class="gt">Governed end to end: lineage tagged at ingest · privacy handled before storage · role-based access · secure by design</text>
-  {[110, 330, 540, 735, 905, 1046].map((x) => <g><line x1={x} y1={x === 905 || x === 1046 ? 250 : 252} x2={x} y2="332" stroke="rgba(255,255,255,.3)" stroke-width="1.5" stroke-dasharray="3 4"/><rect x={x - 7} y="292" width="14" height="11" rx="2" fill="#5fd4ff"/><path d={`M${x - 4} 292 v-3 a4 4 0 0 1 8 0 v3`} fill="none" stroke="#5fd4ff" stroke-width="2"/></g>)}
+  <rect x="20" y="330" width="1060" height="36" rx="18" class="gov"/>
+  <path d="M40 340 l9 -3 l9 3 v7 c0 6 -4 9 -9 11 c-5 -2 -9 -5 -9 -11 z" fill="url(#dl-g)"/>
+  <text x="68" y="354" class="gt">Governed end to end: lineage at ingest · privacy before storage · role-based access · secure by design</text>
+  {[110, 330, 540, 735, 905, 1046].map((x) => <g><line x1={x} y1={x === 905 || x === 1046 ? 250 : 252} x2={x} y2="328" stroke="rgba(255,255,255,.3)" stroke-width="1.5" stroke-dasharray="3 4"/><rect x={x - 7} y="292" width="14" height="11" rx="2" fill="#5fd4ff"/><path d={`M${x - 4} 292 v-3 a4 4 0 0 1 8 0 v3`} fill="none" stroke="#5fd4ff" stroke-width="2"/></g>)}
 </svg>
 </div>
 <style>
   .dl-wrap { width: 100%; overflow-x: auto; }
   .dl { width: 100%; min-width: 760px; max-width: 1100px; margin: 0 auto; display: block; }
-  .st { font-size: 15px; font-weight: 700; fill: #fff; }
-  .ss { font-size: 12.5px; fill: #b9bccb; }
-  .tiny { font-size: 11px; fill: #b9bccb; }
+  .st { font-size: 20px; font-weight: 700; fill: #fff; }
+  .ss { font-size: 16px; font-weight: 500; fill: #e4e6f2; }
+  .tiny { font-size: 14px; font-weight: 500; fill: #e4e6f2; }
   .box { fill: #fff; filter: drop-shadow(0 8px 24px rgba(0,0,0,.35)); }
   .gov { fill: rgba(255,255,255,.08); stroke: rgba(255,255,255,.18); }
-  .gt { font-size: 13px; font-weight: 600; fill: #eef0ff; }
+  .gt { font-size: 16px; font-weight: 600; fill: #fff; }
   .jit { transform-box: fill-box; transform-origin: center; animation: jit 1.6s ease-in-out infinite alternate; }
   @keyframes jit { 0% { transform: translate(-2px, 1px) rotate(-8deg); } 100% { transform: translate(2px, -2px) rotate(8deg); } }
   .pop { transform-box: fill-box; transform-origin: center; animation: pop 3.2s ease-in-out infinite; }
