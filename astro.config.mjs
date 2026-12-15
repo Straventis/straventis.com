@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import titleCase from './src/integrations/titlecase.mjs';
 
 // SANDBOX=1 builds the GitHub Pages preview at straventis.github.io/straventis.com.
 const sandbox = process.env.SANDBOX === '1';
@@ -11,5 +12,5 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
-  integrations: sandbox ? [] : [sitemap({ filter: (page) => !/\/(home|cart|scheduletime|new-page-1|team-profile\/.+)\/?$/.test(page) })],
+  integrations: sandbox ? [titleCase()] : [titleCase(), sitemap({ filter: (page) => !/\/(home|cart|scheduletime|new-page-1|team-profile\/.+)\/?$/.test(page) })],
 });
