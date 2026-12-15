@@ -18,7 +18,7 @@ const grid = Array.from({ length: 36 }, (_, i) => ({ x: 492 + (i % 6) * 18, y: 1
 const brain = Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2; const r = 44 + (i % 2) * 10; return { x: 735 + Math.cos(a) * r, y: 165 + Math.sin(a) * r, d: (i * 0.25).toFixed(2) }; });
 const apps = [[885, 120], [925, 120], [885, 170], [925, 170], [885, 220], [925, 220]];
 const people = [[1030, 115], [1062, 140], [1030, 165], [1062, 190], [1030, 215]];
-const stages = [[110, 'Raw', 'Dirty & mixed'], [330, 'Refined', 'Cleaned & grouped'], [540, 'Ready', 'Uniform & structured'], [735, 'Model', 'Learns & grows'], [905, 'Products', 'Multiply'], [1046, 'People', 'Get the value']];
+const stages = [[110, 'Raw', 'Dirty & Mixed'], [330, 'Refined', 'Cleaned & Grouped'], [540, 'Ready', 'Uniform & Structured'], [735, 'Model', 'Learns & Grows'], [905, 'Products', 'Multiply'], [1046, 'People', 'Get the value']];
 const arrows = [[200, 258], [404, 470], [612, 676], [796, 862], [952, 1008]];
 ---
 <div class="dl-wrap">
