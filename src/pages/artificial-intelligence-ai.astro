@@ -1,16 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
-import DataStack from '../components/cap/DataStack.astro';
+import DataLifecycle from '../components/cap/DataLifecycle.astro';
 import { url } from '../lib/url';
 const steps = [
   ['Build the data platform', 'Ingest, clean and govern your data in one place, with a single model of the business that every product can build on. This is the slow, unglamorous part, and it decides everything after it.'],
   ['Engineer the features', 'Turn trusted data into the signals a model can learn from. Good features carry most of the value; the model choice matters far less than people think.'],
   ['Scale the models', 'Only now do models pay off. Start small, measure against a baseline, and scale what earns its keep. Swapping or retraining a model is cheap when the platform underneath is solid.'],
 ];
-const medallion = [
-  ['Bronze', 'Raw, as it landed', 'Every source lands untouched, with where it came from and when tagged at ingest, so lineage is never a guess.', '#c2410c', '#f59e0b'],
-  ['Silver', 'Clean and safe', 'Validated, de-duplicated and joined. Privacy is handled before storage: each sensitive field is anonymized, removed or passed through on purpose.', '#64748b', '#94a3b8'],
-  ['Gold', 'One source of truth', 'Curated, business-ready data on one canonical model. Role-based access decides who sees what, and partners only ever see curated data.', '#ca8a04', '#eab308'],
+const layers = [
+  ['Raw', 'As it landed', 'Every source lands untouched, with where it came from and when tagged at ingest, so lineage is never a guess.', '#86888f', '#b4b6bd'],
+  ['Refined', 'Clean and safe', 'Validated, de-duplicated and joined. Privacy is handled before storage: each sensitive field is anonymized, removed or passed through on purpose.', '#2a6df4', '#5fa0ff'],
+  ['Ready', 'One source of truth', 'Curated, business-ready data on one canonical model. Role-based access decides who sees what, and partners only ever see curated data.', '#7c3aed', '#06b6d4'],
 ];
 const principles = [
   ['Platform, not custom', 'One canonical data model that many products build on. Configure, don’t customize.'],
@@ -18,7 +18,7 @@ const principles = [
   ['Trade-offs on purpose', 'Fast, cheap experiments first. Pay for real-time only where it matters, run batch where it’s fine, and pick tools by workload.'],
   ['Secure and accountable', 'Built with frameworks like the NIST AI Risk Management Framework and ISO/IEC 27001 in mind from day one.'],
 ];
-const help = ['AI opportunity discovery and use-case prioritization', 'Data platform strategy and roadmap', 'Medallion architecture and data governance', 'Feature engineering and evaluation plans', 'Build-vs-buy and tooling decisions by workload', 'Responsible AI guardrails and risk reviews'];
+const help = ['AI opportunity discovery and use-case prioritization', 'Data platform strategy and roadmap', 'Layered data architecture and governance', 'Feature engineering and evaluation plans', 'Build-vs-buy and tooling decisions by workload', 'Responsible AI guardrails and risk reviews'];
 ---
 <Base title="Artificial Intelligence" description="My take on AI product development: build the data platform first, engineer your features, then scale the models.">
   <div class="ai">
@@ -27,7 +27,9 @@ const help = ['AI opportunity discovery and use-case prioritization', 'Data plat
         <p class="eyebrow reveal"><a href={url('/capabilities')}>Capabilities</a> · Artificial Intelligence</p>
         <h1 class="display reveal">AI starts in<br /><span class="agrad">the kitchen.</span></h1>
         <p class="sub reveal" style="max-width:760px;margin:1.2rem auto 0">Models are recipes. The data platform is the kitchen.</p>
-        <div class="reveal aart"><DataStack /></div>
+        </div>
+      <div class="reveal aart"><div class="atile"><p class="atile-eye">The data lifecycle</p><DataLifecycle /></div></div>
+      <div class="wrap">
         <p class="reveal alede">Most AI projects stall for the same reason: teams start with the model. In my experience, from AI at the edge in automotive to data platforms for large-scale media metadata, the model is rarely the hard part. A recipe can change any night of the week, but nothing gets served if the kitchen, the staff and the supply chain aren’t strong. So I build the data platform first, engineer the features next, and scale the models last.</p>
       </div>
     </section>
@@ -46,9 +48,9 @@ const help = ['AI opportunity discovery and use-case prioritization', 'Data plat
       <div class="wrap">
         <p class="eyebrow center reveal">Governed data by design</p>
         <h2 class="headline center reveal">From raw to <span class="agrad">ready.</span></h2>
-        <p class="sub center reveal" style="max-width:760px;margin:1.2rem auto 0">A medallion pipeline moves data from what landed to what you can trust, one layer at a time.</p>
+        <p class="sub center reveal" style="max-width:760px;margin:1.2rem auto 0">A layered pipeline moves data from what landed to what you can trust, one step at a time.</p>
         <div class="medal">
-          {medallion.map(([n, t, p, a, b]) => <article class="med reveal" style={`--ma:${a};--mb:${b}`}><span class="mtag">{n}</span><h3>{t}</h3><p>{p}</p></article>)}
+          {layers.map(([n, t, p, a, b]) => <article class="med reveal" style={`--ma:${a};--mb:${b}`}><span class="mtag">{n}</span><h3>{t}</h3><p>{p}</p></article>)}
         </div>
       </div>
     </section>
@@ -88,7 +90,11 @@ const help = ['AI opportunity discovery and use-case prioritization', 'Data plat
   .agrad { background: linear-gradient(92deg, var(--ia), var(--ib)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .ahero { padding-bottom: 4rem; }
   .ahero .eyebrow a { color: var(--ink-3); }
-  .aart { margin: 3rem auto 0; display: grid; place-items: center; }
+  .aart { margin: 3rem auto 0; max-width: 1180px; padding: 0 22px; }
+  .atile { position: relative; overflow: hidden; border-radius: var(--r); padding: 2.6rem 2rem 2rem; color: #fff;
+    background: radial-gradient(60% 80% at 12% 0%, rgba(124,58,237,.55), transparent 70%), radial-gradient(55% 75% at 92% 100%, rgba(6,182,212,.45), transparent 70%), linear-gradient(135deg, #120d2b 0%, #0b0b0d 55%, #06202a 100%); }
+  .atile-eye { text-align: center; font-size: .95rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #5fd4ff; margin-bottom: 1.4rem; }
+  @media (max-width: 640px) { .atile { padding: 2rem 1rem 1.4rem; } }
   .alede { max-width: 780px; margin: 3rem auto 0; font-size: 1.2rem; }
   .steps { list-style: none; padding: 0; margin: 3.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; counter-reset: s; }
   .step { background: var(--paper); border-radius: var(--r); padding: 2.4rem 2.2rem; position: relative; transition: transform .35s ease, box-shadow .35s ease; }
