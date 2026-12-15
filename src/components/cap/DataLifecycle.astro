@@ -18,7 +18,7 @@ const grid = Array.from({ length: 36 }, (_, i) => ({ x: 492 + (i % 6) * 18, y: 1
 const brain = Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2; const r = 44 + (i % 2) * 10; return { x: 735 + Math.cos(a) * r, y: 165 + Math.sin(a) * r, d: (i * 0.25).toFixed(2) }; });
 const apps = [[885, 120], [925, 120], [885, 170], [925, 170], [885, 220], [925, 220]];
 const people = [[1030, 115], [1062, 140], [1030, 165], [1062, 190], [1030, 215]];
-const stages = [[110, 'Raw', 'dirty & mixed'], [330, 'Refined', 'cleaned & grouped'], [540, 'Ready', 'uniform & structured'], [735, 'Model', 'learns & grows'], [905, 'Products', 'multiply'], [1046, 'People', 'get the value']];
+const stages = [[110, 'Raw', 'Dirty & mixed'], [330, 'Refined', 'Cleaned & grouped'], [540, 'Ready', 'Uniform & structured'], [735, 'Model', 'Learns & grows'], [905, 'Products', 'Multiply'], [1046, 'People', 'Get the value']];
 const arrows = [[200, 258], [404, 470], [612, 676], [796, 862], [952, 1008]];
 ---
 <div class="dl-wrap">
@@ -41,7 +41,7 @@ const arrows = [[200, 258], [404, 470], [612, 676], [796, 862], [952, 1008]];
   <path d="M214 118 H244 L234 140 V168 L224 174 V140 Z" fill="#ffffff" stroke="#c9cbe0" stroke-width="2"/>
   {[0, 1, 2].map((i) => <circle r="5" fill="#c69a6a"><animateMotion dur="2.4s" repeatCount="indefinite" begin={`${i * 0.8}s`} path="M229 176 L229 286"/><animate attributeName="opacity" values="1;1;0" dur="2.4s" repeatCount="indefinite" begin={`${i * 0.8}s`}/></circle>)}
   <rect x="207" y="284" width="44" height="22" rx="6" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="3 3"/>
-  <text x="229" y="320" text-anchor="middle" class="tiny">filtered out</text>
+  <text x="229" y="320" text-anchor="middle" class="tiny">Filtered out</text>
 
   {/* Refined: clean, grouped by shape, color and size */}
   {groups.map((g) => cluster(g.cx, g.cy).map(([x, y], i) => { const sh = shape(g.k, x, y, g.k === 2 ? 7 : 6, g.c); const T = sh.t as any; return <g class="pop" style={`animation-delay:${i * 0.08}s`}><T {...sh.a}/></g>; }))}
