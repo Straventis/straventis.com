@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+const sections = [
+  { t: 'Understand the real problem', a: '#2a6df4', b: '#5fd4ff', items: [
+    ['Find out what the customer is afraid of, not just what they asked for', 'The request on paper is often the smallest part of the problem. I look for the fear underneath, a late launch, a safety risk, a wrong bet, because that’s what decides whether a product gets bought.'],
+    ['Define “good” before anyone touches data', '“Make it more accurate” isn’t a requirement. I write down the real situations the product has to handle and score each one, so the team knows what to build and when it’s actually ready.'],
+    ['Know where your data came from before you trust it', 'Clean data you can’t explain is still a guess. I’d rather add a way to verify a source than clean it and hope.'],
+    ['Pay attention in the hallway', 'The biggest risks rarely show up in a status report. They show up in a side comment or a line buried in a spec. I ask a lot of questions, it’s cheap and it saves a lot.'],
+  ] },
+  { t: 'Build it to last', a: '#7a5cff', b: '#c084fc', items: [
+    ['Build one core, customize at the edge', 'I keep the hard part common and let customers change only what they see. Build once, sell many times, and nobody maintains 5 versions of the same thing.'],
+    ['Go back and check the decision against the goal', 'If the goal was cheap and fast and we only got fast, I’d rather say it and fix it. A decision isn’t done when you make it, it’s done when it still matches the goal.'],
+    ['Unblock today, build it right tomorrow', 'Sometimes the right move is a quick fix now and a proper build later. You help the business today and still fix it properly.'],
+  ] },
+  { t: 'Deliver, and keep delivering', a: '#06b6d4', b: '#34d399', items: [
+    ['Rhythm beats heroics', 'Teams that miss dates usually need a beat, not a hero. A clear Definition of Done, real acceptance criteria, a fixed cadence and a release gate. Boring, and it keeps working after I step back.'],
+    ['Take the team with you when the strategy changes', 'Strategy changes. What hurts is people thinking their work was thrown away. Usually the skills carry over, and showing them that early keeps good people.'],
+  ] },
+];
+let n = 0;
+---
+<Base title="How I Approach Product Development" description="The habits I bring to every engagement: understand the real problem, build it to last, and keep delivering.">
+  <div class="hb">
+    <section class="hb-hero center">
+      <div class="wrap">
+        <p class="eyebrow reveal"><a href={url('/about-us')}>About Us</a> · How I build</p>
+        <h1 class="display reveal">How I approach<br /><span class="hgrad">product development.</span></h1>
+        <p class="hb-intro reveal">I didn’t learn product development from a framework. I learned it shipping products that had to work in factories, in vehicles, and on platforms where one bad decision touched every customer. These are the habits I bring to every engagement.</p>
+        <nav class="hb-jump reveal" aria-label="Sections">
+          {sections.map((s, i) => <a href={`#s${i + 1}`} style={`--a:${s.a};--b:${s.b}`}><span>{`0${i + 1}`}</span>{s.t}</a>)}
+        </nav>
+      </div>
+    </section>
+
+    {sections.map((s, i) => (
+      <section id={`s${i + 1}`} class={`hb-sec${i % 2 ? ' alt' : ''}`} style={`--a:${s.a};--b:${s.b}`}>
+        <div class="wrap">
+          <p class="hb-num reveal">{`Part 0${i + 1}`}</p>
+          <h2 class="headline reveal">{s.t}</h2>
+          <div class="hb-grid" style={`--cols:${s.items.length === 3 ? 3 : 2}`}>
+            {s.items.map(([h, p]) => { n += 1; return (
+              <article class="hb-card reveal">
+                <span class="hb-n">{String(n).padStart(2, '0')}</span>
+                <h3>{h}</h3>
+                <p>{p}</p>
+              </article>
+            ); })}
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <section class="hb-cta center">
+      <div class="wrap" style="max-width:760px">
+        <h2 class="headline reveal">Sound like how you want your <span class="hgrad">product built?</span></h2>
+        <p class="hb-intro reveal" style="margin-top:1rem">Let’s talk.</p>
+        <p class="reveal" style="margin-top:2rem"><a class="pill hpill" href={url('/book')}>Book a call</a></p>
+        <div class="hb-links reveal"><a href={url('/about-us')}>About me</a><a href={url('/capabilities')}>Capabilities</a></div>
+      </div>
+    </section>
+  </div>
+</Base>
+<style>
+  .hb { background: #0b0b0d; color: #f5f5f7; }
+  .hgrad { background: linear-gradient(92deg, #5fa0ff, #a78bfa 55%, #5fd4ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hb-hero { padding: clamp(5rem, 12vw, 8.5rem) 0 clamp(4rem, 9vw, 6rem);
+    background: radial-gradient(55% 70% at 15% 0%, rgba(42,109,244,.45), transparent 70%), radial-gradient(50% 70% at 90% 100%, rgba(122,92,255,.4), transparent 70%), linear-gradient(160deg, #10132a 0%, #0b0b0d 60%); }
+  .hb .eyebrow, .hb .eyebrow a { color: #a1a1a6; }
+  .hb h1, .hb h2 { color: #fff; }
+  .hb-intro { max-width: 760px; margin: 1.6rem auto 0; font-size: clamp(1.15rem, 2vw, 1.35rem); color: #c9cbd6; line-height: 1.55; }
+  .hb-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 2.6rem; }
+  .hb-jump a { display: inline-flex; align-items: center; gap: .6rem; padding: .65rem 1.2rem; border-radius: 999px; color: #fff; font-weight: 600; font-size: 1.05rem; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); transition: background .25s ease, transform .25s ease; }
+  .hb-jump a:hover { text-decoration: none; background: rgba(255,255,255,.12); transform: translateY(-2px); }
+  .hb-jump span { font-size: .9rem; background: linear-gradient(92deg, var(--a), var(--b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hb-sec { padding: clamp(4.5rem, 10vw, 7rem) 0; background: #0b0b0d; scroll-margin-top: 60px; }
+  .hb-sec.alt { background: #141418; }
+  .hb-num { font-size: 1.15rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: linear-gradient(92deg, var(--a), var(--b)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: .5rem; }
+  .hb-grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 14px; margin-top: 2.8rem; }
+  @media (max-width: 900px) { .hb-grid { grid-template-columns: 1fr; } }
+  .hb-card { position: relative; background: #1c1c20; border-radius: var(--r); padding: 2.4rem 2.2rem 2.2rem; overflow: hidden; transition: transform .35s ease, box-shadow .35s ease; }
+  .hb-sec.alt .hb-card { background: #222228; }
+  .hb-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(92deg, var(--a), var(--b)); }
+  .hb-card::after { content: ""; position: absolute; width: 220px; height: 220px; right: -90px; top: -90px; border-radius: 50%; background: radial-gradient(circle, var(--a), transparent 70%); opacity: .18; transition: opacity .35s ease; }
+  .hb-card:hover { transform: translateY(-5px); box-shadow: 0 22px 50px rgba(0,0,0,.45); }
+  .hb-card:hover::after { opacity: .35; }
+  .hb-n { font-weight: 700; font-size: 2.4rem; letter-spacing: -0.04em; background: linear-gradient(92deg, var(--a), var(--b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hb-card h3 { font-size: 1.45rem; line-height: 1.25; color: #fff; margin: .7rem 0 .8rem; }
+  .hb-card p { font-size: 1.1rem; color: #b9bccb; line-height: 1.55; }
+  .hb-cta { padding: clamp(5rem, 11vw, 8rem) 0; background: radial-gradient(60% 80% at 50% 100%, rgba(6,182,212,.28), transparent 70%), #0b0b0d; }
+  .hpill { background: linear-gradient(92deg, #2a6df4, #7a5cff); font-size: 1.1rem; padding: .8rem 1.6rem; }
+  .hpill:hover { filter: brightness(1.08); background: linear-gradient(92deg, #2a6df4, #7a5cff); }
+  .hb-links { display: flex; justify-content: center; gap: 2rem; margin-top: 3rem; }
+  .hb-links a { color: #5fd4ff; font-size: 1.1rem; }
+</style>
