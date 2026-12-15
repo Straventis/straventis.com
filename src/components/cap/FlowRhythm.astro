@@ -1,0 +1,45 @@
+---
+// Operational Excellence hero: work today (stalls, rework, waiting) -> a steady weekly rhythm with a release gate.
+const beats = Array.from({ length: 6 }, (_, i) => 560 + i * 82);
+const gates = [['Definition of Done', 560], ['Acceptance Criteria', 724], ['Fixed Cadence', 888]] as [string, number][];
+---
+<div class="fr-wrap">
+<svg class="fr" viewBox="0 0 1100 300" role="img" aria-label="Work today stalls, gets reworked and waits on decisions. A simple weekly rhythm with a release gate makes delivery steady.">
+  <defs>
+    <linearGradient id="fr-g" x1="0" x2="1"><stop offset="0" stop-color="#2a6df4"/><stop offset="1" stop-color="#10b981"/></linearGradient>
+    <marker id="fr-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#c9cbe0"/></marker>
+  </defs>
+  <text x="230" y="34" text-anchor="middle" class="t">Today</text>
+  <text x="230" y="58" text-anchor="middle" class="s">How work actually flows</text>
+  <text x="790" y="34" text-anchor="middle" class="t">With a Rhythm</text>
+  <text x="790" y="58" text-anchor="middle" class="s">The right few habits, every week</text>
+
+  {/* Today: a wandering path with trouble spots */}
+  <path id="fr-mess" d="M40 170 C90 90 140 250 190 160 S260 110 250 190 S330 240 360 150 S420 120 440 170" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-dasharray="6 6"/>
+  {[0, 1, 2].map((i) => <circle r="7" fill="#f97316"><animateMotion dur="5s" repeatCount="indefinite" begin={`-${i * 1.6}s`} keyPoints="0;0.3;0.32;0.6;0.45;0.62;1" keyTimes="0;0.25;0.45;0.6;0.7;0.8;1" calcMode="linear"><mpath href="#fr-mess"/></animateMotion></circle>)}
+  <g class="tag"><rect x="120" y="215" width="78" height="28" rx="14"/><text x="159" y="234" text-anchor="middle">Stalls</text></g>
+  <g class="tag"><rect x="205" y="82" width="84" height="28" rx="14"/><text x="247" y="101" text-anchor="middle">Rework</text></g>
+  <g class="tag"><rect x="300" y="230" width="150" height="28" rx="14"/><text x="375" y="249" text-anchor="middle">Waits on a Decision</text></g>
+
+  <line x1="470" y1="170" x2="520" y2="170" stroke="#c9cbe0" stroke-width="3" marker-end="url(#fr-ah)"/>
+
+  {/* Rhythm: even beats, checkpoints, a gate */}
+  <line x1="545" y1="170" x2="1000" y2="170" stroke="url(#fr-g)" stroke-width="4" stroke-linecap="round"/>
+  {beats.map((x, i) => <g class="beat" style={`animation-delay:${i * 0.35}s`}><rect x={x - 26} y="146" width="52" height="48" rx="10" fill="#fff"/><rect x={x - 16} y="160" width="32" height="6" rx="3" fill="url(#fr-g)"/><rect x={x - 16} y="173" width="22" height="5" rx="2.5" fill="#d2d2d7"/></g>)}
+  {[0, 1, 2].map((i) => <circle r="6" fill="#5fd4ff"><animateMotion dur="3s" repeatCount="indefinite" begin={`-${i}s`} path="M545 170 L1000 170"/></circle>)}
+  {gates.map(([t, x]) => <g><line x1={x} y1="200" x2={x} y2="226" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 3"/><text x={x} y="246" text-anchor="middle" class="g">{t}</text></g>)}
+  <g><rect x="1010" y="118" width="16" height="104" rx="6" fill="url(#fr-g)"/><path d="M1040 150 l14 14 l-14 14" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="1018" y="246" text-anchor="middle" class="g">Release Gate</text></g>
+  <text x="790" y="285" text-anchor="middle" class="s">Then the team owns it</text>
+</svg>
+</div>
+<style>
+  .fr-wrap { width: 100%; overflow-x: auto; }
+  .fr { width: 100%; min-width: 760px; max-width: 1100px; margin: 0 auto; display: block; }
+  .t { font-size: 20px; font-weight: 700; fill: #fff; }
+  .s { font-size: 16px; font-weight: 500; fill: #e4e6f2; }
+  .g { font-size: 14px; font-weight: 600; fill: #e4e6f2; }
+  .tag rect { fill: rgba(249,115,22,.16); stroke: #f97316; stroke-width: 1.5; }
+  .tag text { font-size: 14px; font-weight: 600; fill: #fdba74; }
+  .beat { animation: beat 2.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes beat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+</style>

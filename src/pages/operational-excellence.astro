@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import FlowRhythm from '../components/cap/FlowRhythm.astro';
+import { url } from '../lib/url';
+const steps = [
+  ['Look at how work actually flows', 'Where it stalls, gets reworked or waits on a decision. I start with what really happens today, not the process on paper.'],
+  ['Fix that first', 'The biggest drag usually sits in a handful of places. Clearing those comes before adding anything new.'],
+  ['Put a simple rhythm in place', 'A clear Definition of Done, real acceptance criteria, a fixed delivery cadence, and a gate before anything ships.'],
+  ['Hand it to the team to own', 'A process that only works while I’m in the room isn’t finished.'],
+];
+const results = [
+  ['<40% → 95%', 'Commitments met', 'Took a distributed engineering organization from hitting less than 40% of its commitments to 95%, and it held after the team took ownership of the process'],
+  ['4 → 1', 'Vendors on one cadence', 'Recovered an at-risk program with 4 vendors by putting everyone on 1 release cadence and 1 set of numbers, reaching 95% delivery and doubling the engagement'],
+  ['−50% / −70%', 'Time and errors', 'Rebuilt a revenue workflow into a single auditable process, cutting processing time by 50% and errors by 70%'],
+  ['25 hrs → 30 min', 'Critical data process', 'Cut a critical data process from more than 25 hours to about 30 minutes'],
+  ['$0', 'New capital spend', 'Set up predefined vendor agreements so capacity could scale quickly during volume spikes, without new capital spend'],
+  ['On time', 'No override needed', 'Led audit remediation on safety and quality standards, passing maturity gates on time without an override'],
+];
+---
+<Base title="Operational Excellence" description="The right few habits, done every week, so teams hit their dates without heroics.">
+  <div class="ox">
+    <section class="band center ohero">
+      <div class="wrap">
+        <p class="eyebrow reveal"><a href={url('/capabilities')}>Capabilities</a> · Operational Excellence</p>
+        <h1 class="display reveal">The right few habits.<br /><span class="ograd">Done every week.</span></h1>
+        <p class="sub reveal" style="max-width:760px;margin:1.2rem auto 0">Operational excellence isn’t about more process. It’s about the right few habits, done every week, so teams hit their dates without heroics.</p>
+      </div>
+      <div class="reveal oart"><div class="otile"><p class="otile-eye">From stalls to a steady beat</p><FlowRhythm /></div></div>
+    </section>
+
+    <section class="band mist">
+      <div class="wrap">
+        <p class="eyebrow center reveal">How I work</p>
+        <h2 class="headline center reveal">Fix the flow. <span class="ograd">Then set the beat.</span></h2>
+        <ol class="osteps">
+          {steps.map(([h, p], i) => <li class="ostep reveal"><span class="on">{`0${i + 1}`}</span><h3>{h}</h3><p>{p}</p></li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section class="band night">
+      <div class="wrap">
+        <p class="eyebrow center reveal" style="color:#a1a1a6">Results</p>
+        <h2 class="headline center reveal" style="color:#fff">How I’ve delivered it</h2>
+        <div class="ores">
+          {results.map(([n, l, p]) => <article class="ore reveal"><p class="onum">{n}</p><h3 class="olab">{l}</h3><p class="otxt">{p}</p></article>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="band mist center">
+      <div class="wrap" style="max-width:760px">
+        <h2 class="headline reveal">Missing dates more than you’d like?</h2>
+        <p class="sub reveal" style="margin-top:1rem">Let’s look at how your work actually flows and find the first thing to fix.</p>
+        <p class="reveal octas" style="margin-top:2rem"><a class="pill opill" href={url('/book')}>Book a call</a></p>
+        <div class="links reveal" style="margin-top:3rem"><a href={url('/capabilities')}>All capabilities</a></div>
+      </div>
+    </section>
+  </div>
+</Base>
+<style>
+  .ox { --oa: #2a6df4; --ob: #10b981; }
+  .ograd { background: linear-gradient(92deg, var(--oa), var(--ob)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ohero { padding-bottom: 4rem; }
+  .ohero .eyebrow a { color: var(--ink-3); }
+  .oart { margin: 3rem auto 0; max-width: 1180px; padding: 0 22px; }
+  .otile { border-radius: var(--r); padding: 2.6rem 2rem 2rem; color: #fff;
+    background: radial-gradient(60% 80% at 12% 0%, rgba(42,109,244,.5), transparent 70%), radial-gradient(55% 75% at 92% 100%, rgba(16,185,129,.4), transparent 70%), linear-gradient(135deg, #0d1530 0%, #0b0b0d 55%, #062a22 100%); }
+  .otile-eye { text-align: center; font-size: .95rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6ee7b7; margin-bottom: 1.4rem; }
+  @media (max-width: 640px) { .otile { padding: 2rem 1rem 1.4rem; } }
+  .osteps { list-style: none; padding: 0; margin: 3.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .ostep { background: var(--paper); border-radius: var(--r); padding: 2.4rem 2.2rem; transition: transform .35s ease, box-shadow .35s ease; }
+  .ostep:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(17,18,20,.08); }
+  .on { font-weight: 700; font-size: 2.4rem; letter-spacing: -0.04em; background: linear-gradient(92deg, var(--oa), var(--ob)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ostep h3 { font-size: 1.4rem; margin: .6rem 0 .7rem; }
+  .ostep p { font-size: 1.08rem; }
+  .ores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 3.5rem; }
+  @media (max-width: 900px) { .ores { grid-template-columns: 1fr; } }
+  .ore { background: var(--night-2); border-radius: var(--r); padding: 2.4rem 2.2rem; border-top: 3px solid var(--ob); transition: transform .35s ease; }
+  .ore:hover { transform: translateY(-4px); }
+  .ox .ore .onum { font-size: 2.4rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; background: linear-gradient(92deg, #5fa0ff, #34d399); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+  .olab { font-size: 1.1rem; font-weight: 600; color: #fff; margin-top: .5rem; }
+  .otxt { font-size: 1.05rem; color: #b9bccb; margin-top: .8rem; line-height: 1.55; }
+  .octas { display: flex; gap: 12px; justify-content: center; }
+  .opill { background: linear-gradient(92deg, var(--oa), var(--ob)); }
+  .opill:hover { filter: brightness(.95); background: linear-gradient(92deg, var(--oa), var(--ob)); }
+</style>
